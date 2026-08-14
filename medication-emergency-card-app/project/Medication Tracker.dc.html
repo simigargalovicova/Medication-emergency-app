@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics>
+<meta name="design_doc_mode" content="canvas">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css">
+<style>
+body{margin:0;background:#161826;color:#e9e9ed;font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#9184d9;text-decoration:none}a:hover{color:#d2cefd;text-decoration:underline}
+input,button,select{font-family:inherit}
+button:focus-visible,input:focus-visible{outline:2px solid #9184d9;outline-offset:2px}
+::selection{background:#423a6a}
+@keyframes scanline{0%{transform:translateY(0)}100%{transform:translateY(150px)}}
+@keyframes breathe{0%,100%{opacity:.45}50%{opacity:1}}
+</style>
+</helmet>
+
+<section id="t1" style="padding:44px 48px 72px">
+<div style="display:flex;align-items:baseline;gap:11px;margin:0 0 26px">
+<a href="#t1" style="font:500 10px ui-monospace,monospace;padding:3px 7px;background:#9184d9;color:#232532;border-radius:4px;text-decoration:none">1</a>
+<span style="font:500 13px/1.2 Inter,sans-serif;color:#e9e9ed">Emergency-first medication tracker — prototype + card variations</span>
+</div>
+
+<div style="display:flex;gap:44px;align-items:flex-start;flex-wrap:wrap">
+
+<div style="width:322px;flex:none;padding-top:4px">
+<div style="font:500 10px/1 ui-monospace,Menlo,monospace;letter-spacing:.16em;text-transform:uppercase;color:#9184d9">Assumptions · Nocturne</div>
+<h1 style="font-family:Inter,sans-serif;font-size:29px;font-weight:500;line-height:1.15;letter-spacing:-.02em;color:#e9e9ed;margin:11px 0 12px">A medication list a stranger can trust</h1>
+<p style="font-size:13.5px;line-height:1.6;color:#b2b6ca;margin:0 0 17px;text-wrap:pretty">Built for a chronic-illness adult and the person who helps them. Tone stays clinical and neutral: no encouragement, no streaks. The emergency card is the product; Today and Add exist to keep it true.</p>
+<div style="display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;gap:11px"><div style="font:500 10px ui-monospace,monospace;color:#9184d9;padding-top:3px">01</div><div><div style="font-size:12.5px;font-weight:500;color:#e9e9ed">Stock is the honesty signal</div><div style="font-size:12px;line-height:1.5;color:#9397ab;margin-top:3px">Days left and a run-out date are computed from packs on hand, so "4 days left" is proof someone is still counting.</div></div></div>
+<div style="display:flex;gap:11px"><div style="font:500 10px ui-monospace,monospace;color:#9184d9;padding-top:3px">02</div><div><div style="font-size:12.5px;font-weight:500;color:#e9e9ed">The foil is the receipt</div><div style="font-size:12px;line-height:1.5;color:#9397ab;margin-top:3px">Pills leave the blister as doses are confirmed — the count and the picture can never disagree.</div></div></div>
+<div style="display:flex;gap:11px"><div style="font:500 10px ui-monospace,monospace;color:#9184d9;padding-top:3px">03</div><div><div style="font-size:12.5px;font-weight:500;color:#e9e9ed">Scan first, type second</div><div style="font-size:12px;line-height:1.5;color:#9397ab;margin-top:3px">Typing a drug name is where errors enter, so the camera route is prominent and manual entry stays quiet — and every scan ends in a review step you have to confirm.</div></div></div>
+<div style="display:flex;gap:11px"><div style="font:500 10px ui-monospace,monospace;color:#9184d9;padding-top:3px">04</div><div><div style="font-size:12.5px;font-weight:500;color:#e9e9ed">Reachable without the passcode</div><div style="font-size:12px;line-height:1.5;color:#9397ab;margin-top:3px">The card sits on the lock screen. A paramedic holding an unfamiliar phone should never need the owner's cooperation.</div></div></div>
+</div>
+<div style="margin-top:22px;padding-top:17px;border-top:1px solid #3f424d;font-size:12.5px;line-height:1.65;color:#b2b6ca">
+<span style="font-weight:500;color:#e9e9ed">Try it →</span> confirm Metformin and watch a pill leave the foil · Undo · Add pack to clear the low-stock flag · run Add → Scan the box (it fails once, then reads) · tap Lock screen, then the medical card.
+</div>
+<div style="margin-top:16px;font:400 11px/1.7 Inter,sans-serif;color:#75798c">Open for you → does the card name next of kin or a clinician first · do allergies outrank medications at the top · should missed doses be visible to staff</div>
+</div>
+
+<div id="1a" style="flex:none;display:flex;flex-direction:column;gap:9px">
+<div style="display:flex;align-items:baseline;gap:8px;font:400 11px/1.3 Inter,sans-serif;color:#9397ab"><a href="#1a" style="font:500 10.5px ui-monospace,Menlo,monospace;padding:3px 7px;background:#292b31;color:#e9e9ed;border-radius:5px;text-decoration:none">1a</a>Interactive prototype — three tabs + lock screen</div>
+<x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" dark="{{ true }}" hint-size="402px,874px">
+<div style="min-height:100%;display:flex;flex-direction:column;background:#161826;font-family:Inter,system-ui,sans-serif">
+
+<sc-if value="{{ isLock }}" hint-placeholder-val="{{ false }}">
+<div style="flex:1;display:flex;flex-direction:column;justify-content:space-between;padding:70px 18px 30px;background:radial-gradient(120% 80% at 50% 12%,#2b2741 0%,#161826 62%)">
+<div style="text-align:center">
+<div style="font-size:15px;color:#b2b6ca;letter-spacing:.01em">Tuesday 11 August</div>
+<div style="font-size:76px;font-weight:500;line-height:1;letter-spacing:-.03em;color:#e9e9ed;margin-top:2px">08:14</div>
+</div>
+<div>
+<button type="button" onClick="{{ openCardFromLock }}" style="width:100%;text-align:left;display:flex;align-items:center;gap:12px;padding:14px;border:1px solid #5d5294;border-radius:9px;background:rgba(43,39,65,.72);backdrop-filter:blur(12px);color:#e9e9ed;cursor:pointer;transition:background .15s,border-color .15s" style-hover="background:#2b2741;border-color:#9184d9">
+<i class="ph-fill ph-first-aid-kit" style="font-size:26px;color:#9184d9"></i>
+<div style="flex:1">
+<div style="font-size:15px;font-weight:500">Medical card</div>
+<div style="font-size:12px;color:#b2b6ca;margin-top:1px">3 medications · allergies · no passcode needed</div>
+</div>
+<i class="ph ph-arrow-right" style="font-size:17px;color:#9397ab"></i>
+</button>
+<div style="display:flex;align-items:center;justify-content:center;gap:7px;margin-top:16px;font-size:11.5px;color:#75798c"><i class="ph ph-lock-simple" style="font-size:13px"></i>Phone locked · card is read-only</div>
+<button type="button" onClick="{{ unlock }}" style="width:100%;margin-top:12px;height:38px;border:1px solid #3f424d;border-radius:4px;background:transparent;color:#b2b6ca;font-size:12.5px;cursor:pointer;transition:background .15s" style-hover="background:#232532">Unlock (demo)</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isToday }}" hint-placeholder-val="{{ true }}">
+<div style="flex:1;padding:60px 14px 16px">
+<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px">
+<div>
+<div style="font:500 10px/1 ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:#75798c;white-space:nowrap">Tue 11 Aug</div>
+<div style="font-size:27px;font-weight:500;letter-spacing:-.02em;color:#e9e9ed;margin-top:5px">Today</div>
+</div>
+<button type="button" onClick="{{ goLock }}" style="display:flex;align-items:center;gap:6px;height:30px;padding:0 10px;border:1px solid #3f424d;border-radius:4px;background:transparent;color:#b2b6ca;font-size:11.5px;cursor:pointer;transition:background .15s" style-hover="background:#232532"><i class="ph ph-lock-simple" style="font-size:13px"></i>Lock screen</button>
+</div>
+<div style="display:flex;align-items:baseline;justify-content:space-between;margin-top:15px">
+<div style="font-size:13px;color:#b2b6ca">{{ doseSummary }}</div>
+<div style="font:400 11px ui-monospace,Menlo,monospace;color:#75798c;white-space:nowrap">{{ nextDue }}</div>
+</div>
+<div style="height:4px;border-radius:99px;background:#292b31;margin-top:7px;overflow:hidden">
+<div style="{{ progressStyle }}"></div>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:11px;margin-top:16px">
+<sc-for list="{{ meds }}" as="m" hint-placeholder-count="3">
+<div style="background:#232532;border-radius:9px;padding:14px;box-shadow:0 0 0 1px #3f424d">
+<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px">
+<div>
+<div style="font-size:18px;font-weight:500;letter-spacing:-.01em;color:#e9e9ed">{{ m.name }}</div>
+<div style="font-size:12.5px;color:#b2b6ca;margin-top:3px">{{ m.dose }}</div>
+<div style="font-size:11.5px;color:#75798c;margin-top:2px">for {{ m.purpose }}</div>
+</div>
+<div style="{{ m.chipStyle }}">{{ m.chip }}</div>
+</div>
+
+<div style="display:flex;align-items:center;gap:11px;margin-top:13px;padding:9px 10px;background:#1b1d29;border-radius:6px;box-shadow:inset 0 0 0 1px #292b31">
+<div style="flex:1;display:grid;grid-template-columns:repeat(7,1fr);gap:5px">
+<sc-for list="{{ m.cells }}" as="c" hint-placeholder-count="28">
+<div style="{{ c.style }}"></div>
+</sc-for>
+</div>
+<div style="width:1px;align-self:stretch;background:#292b31"></div>
+<div style="width:50px;text-align:center">
+<div style="font-size:17px;font-weight:500;color:#e9e9ed;font-variant-numeric:tabular-nums">{{ m.pillsLeft }}</div>
+<div style="font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:#75798c;margin-top:1px">pills</div>
+</div>
+</div>
+
+<div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:11px">
+<div style="font-size:12.5px;color:#b2b6ca">{{ m.stockLine }}</div>
+<div style="font:400 11px ui-monospace,Menlo,monospace;color:#75798c">{{ m.runOutLine }}</div>
+</div>
+
+<sc-if value="{{ m.done }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;align-items:center;justify-content:center;gap:8px;height:44px;margin-top:12px;border-radius:9px;background:#232532;box-shadow:inset 0 0 0 1px #3f424d;font-size:14px;font-weight:500;color:#9397ab"><i class="ph-fill ph-check-circle" style="font-size:17px;color:#9184d9"></i>{{ m.doneLabel }}</div>
+</sc-if>
+<sc-if value="{{ m.pending }}" hint-placeholder-val="{{ true }}">
+<button type="button" onClick="{{ m.onTake }}" style="width:100%;height:46px;margin-top:12px;border:none;border-radius:9px;background:#9184d9;color:#232532;font-size:15px;font-weight:500;letter-spacing:-.01em;cursor:pointer;transition:background .15s,transform .1s" style-hover="background:#2b2741" style-active="transform:scale(.985);background:#423a6a">I took my dose</button>
+</sc-if>
+
+<div style="display:flex;gap:7px;margin-top:8px">
+<button type="button" onClick="{{ m.onUndo }}" style="flex:1;display:flex;align-items:center;justify-content:center;gap:6px;height:33px;border:1px solid #3f424d;border-radius:4px;background:transparent;font-size:12px;color:#b2b6ca;cursor:pointer;transition:background .15s" style-hover="background:#292b31"><i class="ph ph-clock-counter-clockwise" style="font-size:13px"></i>Undo</button>
+<button type="button" onClick="{{ m.onAddPack }}" style="flex:1;display:flex;align-items:center;justify-content:center;gap:6px;height:33px;border:1px solid #3f424d;border-radius:4px;background:transparent;font-size:12px;color:#b2b6ca;cursor:pointer;transition:background .15s" style-hover="background:#292b31"><i class="ph ph-plus" style="font-size:13px"></i>Add pack</button>
+</div>
+<div style="font:400 10.5px ui-monospace,Menlo,monospace;color:#595d6c;margin-top:9px">{{ m.confirmedLine }}</div>
+</div>
+</sc-for>
+</div>
+<div style="font-size:11.5px;line-height:1.5;color:#595d6c;margin-top:14px;text-wrap:pretty">Counts are what your emergency card shows. Confirming a dose keeps both correct.</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isAdd }}" hint-placeholder-val="{{ false }}">
+<div style="flex:1;padding:60px 14px 16px">
+<div style="font:500 10px/1 ui-monospace,Menlo,monospace;letter-spacing:.16em;text-transform:uppercase;color:#75798c">Add a medication</div>
+<div style="font-size:27px;font-weight:500;letter-spacing:-.02em;color:#e9e9ed;margin-top:5px">Add</div>
+<div style="font-size:13px;line-height:1.5;color:#b2b6ca;margin-top:8px;text-wrap:pretty">The box already carries the name, the strength and the pack size. Photograph it rather than typing it.</div>
+
+<sc-if value="{{ scanIdle }}" hint-placeholder-val="{{ true }}">
+<div style="margin-top:15px;border:1px solid #5d5294;border-radius:9px;padding:13px;background:linear-gradient(180deg,#2b2741 0%,#1e2030 100%)">
+<div style="height:150px;border-radius:9px;background:#111320;box-shadow:inset 0 0 0 1px #3f424d;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden">
+<div style="position:absolute;inset:16px;border-radius:6px;box-shadow:0 0 0 1px #5d5294"></div>
+<div style="text-align:center;color:#75798c"><i class="ph ph-camera" style="font-size:30px;color:#9184d9"></i><div style="font:400 10.5px ui-monospace,Menlo,monospace;margin-top:8px;letter-spacing:.06em">FIT THE BOX IN THE FRAME</div></div>
+</div>
+<button type="button" onClick="{{ startScan }}" style="width:100%;height:48px;margin-top:12px;border:none;border-radius:9px;background:#9184d9;color:#232532;font-size:15.5px;font-weight:500;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:9px;transition:background .15s" style-hover="background:#423a6a" style-active="background:#5d5294"><i class="ph-fill ph-camera" style="font-size:19px"></i>Scan the box</button>
+<div style="font-size:11.5px;color:#9397ab;margin-top:9px;text-align:center">Nothing is saved until you confirm what we read.</div>
+</div>
+<button type="button" onClick="{{ openManual }}" style="width:100%;margin-top:13px;height:40px;border:1px solid #3f424d;border-radius:4px;background:transparent;color:#b2b6ca;font-size:13px;cursor:pointer;transition:background .15s" style-hover="background:#232532">Enter manually instead</button>
+</sc-if>
+
+<sc-if value="{{ scanBusy }}" hint-placeholder-val="{{ false }}">
+<div style="margin-top:15px;border:1px solid #5d5294;border-radius:9px;padding:13px;background:#232532">
+<div style="height:150px;border-radius:9px;background:#0d0f19;box-shadow:inset 0 0 0 1px #3f424d;position:relative;overflow:hidden">
+<div style="position:absolute;left:26px;right:26px;top:34px;height:74px;border-radius:4px;background:linear-gradient(160deg,#292b31,#1b1d29);box-shadow:0 0 0 1px #3f424d"></div>
+<div style="position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,transparent,#9184d9,transparent);animation:scanline 1.1s ease-in-out infinite alternate"></div>
+</div>
+<div style="display:flex;align-items:center;gap:9px;margin-top:12px;font-size:13px;color:#b2b6ca"><i class="ph ph-circle-notch" style="font-size:15px;color:#9184d9;animation:breathe 1s ease-in-out infinite"></i>Reading the label…</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ scanFailed }}" hint-placeholder-val="{{ false }}">
+<div style="margin-top:15px;border:1px solid #796cbf;border-radius:9px;padding:14px;background:#232532">
+<div style="display:flex;gap:10px"><i class="ph-fill ph-warning" style="font-size:20px;color:#9184d9"></i>
+<div><div style="font-size:14.5px;font-weight:500;color:#e9e9ed">Couldn't read the strength</div><div style="font-size:12.5px;line-height:1.5;color:#b2b6ca;margin-top:4px">Glare across the front panel. Tilt the box away from the light, or type the details in yourself — a wrong strength is worse than a slower entry.</div></div>
+</div>
+<div style="display:flex;gap:8px;margin-top:13px">
+<button type="button" onClick="{{ startScan }}" style="flex:1;height:42px;border:1px solid #9184d9;border-radius:4px;background:rgba(66,58,106,.6);color:#e7e5fe;font-size:13.5px;font-weight:500;cursor:pointer;transition:background .15s" style-hover="background:#423a6a">Retake photo</button>
+<button type="button" onClick="{{ openManual }}" style="flex:1;height:42px;border:1px solid #3f424d;border-radius:4px;background:transparent;color:#b2b6ca;font-size:13.5px;cursor:pointer;transition:background .15s" style-hover="background:#292b31">Enter manually</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ scanReview }}" hint-placeholder-val="{{ false }}">
+<div style="margin-top:15px;border:1px solid #3f424d;border-radius:9px;background:#232532;overflow:hidden">
+<div style="display:flex;align-items:center;gap:9px;padding:12px 14px;background:#2b2741;border-bottom:1px solid #3f424d"><i class="ph-fill ph-check-circle" style="font-size:18px;color:#9184d9"></i><div style="font-size:13.5px;font-weight:500;color:#e7e5fe">Read from the box — check each line</div></div>
+<div style="padding:4px 14px 12px">
+<sc-for list="{{ reviewRows }}" as="r" hint-placeholder-count="5">
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 0;border-bottom:1px solid #292b31">
+<div style="font-size:12px;color:#9397ab">{{ r.label }}</div>
+<div style="display:flex;align-items:baseline;gap:8px"><div style="font-size:13.5px;color:#e9e9ed;text-align:right">{{ r.value }}</div><div style="{{ r.tagStyle }}">{{ r.tag }}</div></div>
+</div>
+</sc-for>
+<div style="font-size:11.5px;line-height:1.5;color:#75798c;margin-top:11px">Packs on hand and how many days ahead to warn you can't come off a box — we've assumed 1 pack and 14 days.</div>
+<div style="display:flex;gap:8px;margin-top:13px">
+<button type="button" onClick="{{ confirmScan }}" style="flex:1;height:44px;border:1px solid #9184d9;border-radius:4px;background:rgba(66,58,106,.6);color:#e7e5fe;font-size:14px;font-weight:500;cursor:pointer;transition:background .15s" style-hover="background:#423a6a">Add to my list</button>
+<button type="button" onClick="{{ openManual }}" style="width:104px;height:44px;border:1px solid #3f424d;border-radius:4px;background:transparent;color:#b2b6ca;font-size:13px;cursor:pointer;transition:background .15s" style-hover="background:#292b31">Edit fields</button>
+</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ manualOpen }}" hint-placeholder-val="{{ false }}">
+<div style="margin-top:16px;padding-top:15px;border-top:1px solid #3f424d">
+<div style="display:flex;align-items:baseline;justify-content:space-between">
+<div style="font-size:15px;font-weight:500;color:#e9e9ed">Enter manually</div>
+<button type="button" onClick="{{ closeManual }}" style="border:none;background:transparent;color:#9397ab;font-size:12px;cursor:pointer;padding:2px 0" style-hover="color:#d2cefd">Close</button>
+</div>
+<div style="display:flex;flex-direction:column;gap:11px;margin-top:12px">
+<label style="display:block"><span style="display:block;font-size:11.5px;color:#9397ab;margin-bottom:5px">Medication name</span><input value="{{ fName }}" onChange="{{ setName }}" placeholder="e.g. Amitriptyline 10 mg" style="width:100%;box-sizing:border-box;height:40px;padding:0 11px;border:1px solid #3f424d;border-radius:4px;background:#1b1d29;color:#e9e9ed;font-size:14px" /></label>
+<label style="display:block"><span style="display:block;font-size:11.5px;color:#9397ab;margin-bottom:5px">What it's for</span><input value="{{ fPurpose }}" onChange="{{ setPurpose }}" placeholder="e.g. nerve pain" style="width:100%;box-sizing:border-box;height:40px;padding:0 11px;border:1px solid #3f424d;border-radius:4px;background:#1b1d29;color:#e9e9ed;font-size:14px" /></label>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:11px">
+<label style="display:block"><span style="display:block;font-size:11.5px;color:#9397ab;margin-bottom:5px">Pills per pack</span><input value="{{ fPerPack }}" onChange="{{ setPerPack }}" style="width:100%;box-sizing:border-box;height:40px;padding:0 11px;border:1px solid #3f424d;border-radius:4px;background:#1b1d29;color:#e9e9ed;font-size:14px;font-variant-numeric:tabular-nums" /></label>
+<label style="display:block"><span style="display:block;font-size:11.5px;color:#9397ab;margin-bottom:5px">Packs on hand</span><input value="{{ fPacks }}" onChange="{{ setPacks }}" style="width:100%;box-sizing:border-box;height:40px;padding:0 11px;border:1px solid #3f424d;border-radius:4px;background:#1b1d29;color:#e9e9ed;font-size:14px;font-variant-numeric:tabular-nums" /></label>
+<label style="display:block"><span style="display:block;font-size:11.5px;color:#9397ab;margin-bottom:5px">Doses per day</span><input value="{{ fPerDay }}" onChange="{{ setPerDay }}" style="width:100%;box-sizing:border-box;height:40px;padding:0 11px;border:1px solid #3f424d;border-radius:4px;background:#1b1d29;color:#e9e9ed;font-size:14px;font-variant-numeric:tabular-nums" /></label>
+<label style="display:block"><span style="display:block;font-size:11.5px;color:#9397ab;margin-bottom:5px">Pills per dose</span><input value="{{ fPerDose }}" onChange="{{ setPerDose }}" style="width:100%;box-sizing:border-box;height:40px;padding:0 11px;border:1px solid #3f424d;border-radius:4px;background:#1b1d29;color:#e9e9ed;font-size:14px;font-variant-numeric:tabular-nums" /></label>
+</div>
+<label style="display:block"><span style="display:block;font-size:11.5px;color:#9397ab;margin-bottom:5px">Warn me this many days ahead</span><input value="{{ fWarn }}" onChange="{{ setWarn }}" style="width:100%;box-sizing:border-box;height:40px;padding:0 11px;border:1px solid #3f424d;border-radius:4px;background:#1b1d29;color:#e9e9ed;font-size:14px;font-variant-numeric:tabular-nums" /></label>
+<div style="display:flex;align-items:baseline;justify-content:space-between;padding:10px 11px;border-radius:4px;background:#1b1d29;box-shadow:inset 0 0 0 1px #292b31">
+<div style="font-size:12px;color:#9397ab">That's</div>
+<div style="font-size:13px;color:#e9e9ed;font-variant-numeric:tabular-nums">{{ formPreview }}</div>
+</div>
+<button type="button" onClick="{{ submitManual }}" style="width:100%;height:46px;border:none;border-radius:9px;background:#9184d9;color:#232532;font-size:15px;font-weight:500;cursor:pointer;transition:background .15s" style-hover="background:#423a6a" style-active="background:#5d5294">Add to my list</button>
+</div>
+</div>
+</sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{ isCard }}" hint-placeholder-val="{{ false }}">
+<div style="flex:1;background:#0e1019;padding:56px 14px 16px">
+<div style="border:1px solid #5d5294;border-radius:9px;background:#161826;overflow:hidden">
+<div style="padding:14px;border-bottom:1px solid #3f424d">
+<div style="display:flex;align-items:center;justify-content:space-between">
+<div style="display:flex;align-items:center;gap:8px"><i class="ph-fill ph-first-aid-kit" style="font-size:19px;color:#9184d9"></i><div style="font:500 10px ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:#9184d9">Emergency medication card</div></div>
+<sc-if value="{{ isLockedCard }}" hint-placeholder-val="{{ false }}"><div style="font:400 9.5px ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:#75798c;border:1px solid #3f424d;border-radius:4px;padding:3px 6px">Read only</div></sc-if>
+</div>
+<div style="font-size:26px;font-weight:500;letter-spacing:-.02em;color:#e9e9ed;margin-top:10px">Miriam Okonkwo</div>
+<div style="font-size:13px;color:#b2b6ca;margin-top:3px;font-variant-numeric:tabular-nums">Born 04.03.1971 · NHS 485 777 3456 · Blood O+</div>
+</div>
+
+<div style="padding:13px 14px;border-bottom:1px solid #3f424d;background:#1b1d29">
+<div style="font:500 9.5px ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:#9184d9">Allergies</div>
+<div style="font-size:19px;font-weight:500;color:#e9e9ed;margin-top:5px;line-height:1.25">Penicillin — anaphylaxis<br />Codeine — severe nausea</div>
+<div style="font:500 9.5px ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:#75798c;margin-top:12px">Conditions</div>
+<div style="font-size:14px;color:#e9e9ed;margin-top:4px">Type 2 diabetes · Hypothyroidism · Generalised anxiety</div>
+</div>
+
+<div style="padding:13px 14px 4px">
+<div style="display:flex;align-items:baseline;justify-content:space-between"><div style="font:500 9.5px ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:#9184d9">Current medications</div><div style="font:400 11px ui-monospace,Menlo,monospace;color:#75798c">{{ medCount }}</div></div>
+<div style="margin-top:8px">
+<sc-for list="{{ meds }}" as="m" hint-placeholder-count="3">
+<div style="padding:11px 0;border-top:1px solid #292b31">
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px">
+<div style="font-size:19px;font-weight:500;letter-spacing:-.01em;color:#e9e9ed">{{ m.name }}</div>
+<div style="font-size:15px;color:#e9e9ed;text-align:right;font-variant-numeric:tabular-nums">{{ m.cardDose }}</div>
+</div>
+<div style="font-size:12.5px;color:#b2b6ca;margin-top:3px">for {{ m.purpose }} · {{ m.schedule }}</div>
+<div style="font:400 11px ui-monospace,Menlo,monospace;color:#75798c;margin-top:4px">{{ m.prescriber }} · {{ m.pharmacy }}</div>
+<sc-if value="{{ m.missed }}" hint-placeholder-val="{{ false }}"><div style="display:inline-flex;align-items:center;gap:6px;margin-top:7px;padding:3px 7px;border:1px solid #5d5294;border-radius:4px;font-size:11px;color:#d2cefd"><i class="ph ph-warning-circle" style="font-size:12px"></i>{{ m.missedLabel }}</div></sc-if>
+</div>
+</sc-for>
+</div>
+</div>
+
+<div style="padding:13px 14px;border-top:1px solid #3f424d;background:#1b1d29">
+<div style="font:500 9.5px ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:#9184d9">If they can't speak</div>
+<div style="font-size:16px;font-weight:500;color:#e9e9ed;margin-top:6px">Ruth Adeyemi — sister</div>
+<div style="font-size:17px;color:#e9e9ed;margin-top:2px;font-variant-numeric:tabular-nums">+44 7700 900461</div>
+<div style="font-size:12.5px;color:#b2b6ca;margin-top:7px">GP: Dr H. Whitmore, Fairfield Surgery · 020 7946 0102</div>
+</div>
+
+<div style="display:flex;gap:8px;padding:13px 14px">
+<button type="button" onClick="{{ share }}" style="flex:1;display:flex;align-items:center;justify-content:center;gap:7px;height:44px;border:1px solid #9184d9;border-radius:4px;background:rgba(66,58,106,.6);color:#e7e5fe;font-size:14px;font-weight:500;cursor:pointer;transition:background .15s" style-hover="background:#423a6a"><i class="ph ph-share-network" style="font-size:16px"></i>Share</button>
+<button type="button" onClick="{{ print }}" style="flex:1;display:flex;align-items:center;justify-content:center;gap:7px;height:44px;border:1px solid #3f424d;border-radius:4px;background:transparent;color:#b2b6ca;font-size:14px;cursor:pointer;transition:background .15s" style-hover="background:#292b31"><i class="ph ph-printer" style="font-size:16px"></i>Print</button>
+</div>
+
+<div style="padding:0 14px 14px">
+<div style="font-size:11px;line-height:1.55;color:#75798c;border-top:1px solid #292b31;padding-top:10px">Self-reported by the person named above and not verified by a clinician. Stock counts last updated {{ updatedAt }}. Confirm against dispensing records where possible.</div>
+</div>
+</div>
+<sc-if value="{{ isLockedCard }}" hint-placeholder-val="{{ false }}">
+<button type="button" onClick="{{ goLock }}" style="width:100%;margin-top:12px;height:40px;border:1px solid #3f424d;border-radius:4px;background:transparent;color:#b2b6ca;font-size:13px;cursor:pointer;transition:background .15s" style-hover="background:#232532">Back to lock screen</button>
+</sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{ showTabs }}" hint-placeholder-val="{{ true }}">
+<div style="position:sticky;bottom:0;display:flex;gap:4px;padding:8px 10px 30px;background:rgba(22,24,38,.86);backdrop-filter:blur(14px);border-top:1px solid #292b31">
+<sc-for list="{{ tabs }}" as="t" hint-placeholder-count="3">
+<button type="button" onClick="{{ t.onClick }}" style="{{ t.style }}">
+<i class="{{ t.icon }}" style="font-size:21px"></i>
+<span style="font-size:10.5px;font-weight:500;letter-spacing:.01em">{{ t.label }}</span>
+</button>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;left:14px;right:14px;bottom:96px;padding:11px 13px;border-radius:9px;background:#2b2741;box-shadow:0 0 0 1px #5d5294,0 12px 30px rgba(0,0,0,.6);font-size:12.5px;color:#e7e5fe">{{ toast }}</div>
+</sc-if>
+</div>
+</x-import>
+</div>
+
+<div style="flex:none;display:flex;flex-direction:column;gap:26px;padding-top:4px">
+
+<div id="1b" style="display:flex;flex-direction:column;gap:9px">
+<div style="display:flex;align-items:baseline;gap:8px;font:400 11px/1.3 Inter,sans-serif;color:#9397ab"><a href="#1b" style="font:500 10.5px ui-monospace,Menlo,monospace;padding:3px 7px;background:#292b31;color:#e9e9ed;border-radius:5px;text-decoration:none">1b</a>Med card — foil first</div>
+<div style="width:340px;background:#232532;border-radius:9px;padding:14px;box-shadow:0 0 0 1px #3f424d">
+<div style="display:grid;grid-template-columns:repeat(7,1fr);gap:6px">
+<div style="aspect-ratio:1;border-radius:50%;background:#5d5294;box-shadow:inset 0 -2px 0 rgba(0,0,0,.25)"></div><div style="aspect-ratio:1;border-radius:50%;background:#5d5294;box-shadow:inset 0 -2px 0 rgba(0,0,0,.25)"></div><div style="aspect-ratio:1;border-radius:50%;background:#5d5294;box-shadow:inset 0 -2px 0 rgba(0,0,0,.25)"></div><div style="aspect-ratio:1;border-radius:50%;background:#5d5294;box-shadow:inset 0 -2px 0 rgba(0,0,0,.25)"></div><div style="aspect-ratio:1;border-radius:50%;background:#5d5294;box-shadow:inset 0 -2px 0 rgba(0,0,0,.25)"></div><div style="aspect-ratio:1;border-radius:50%;background:#5d5294;box-shadow:inset 0 -2px 0 rgba(0,0,0,.25)"></div><div style="aspect-ratio:1;border-radius:50%;background:#5d5294;box-shadow:inset 0 -2px 0 rgba(0,0,0,.25)"></div>
+<div style="aspect-ratio:1;border-radius:50%;background:#5d5294;box-shadow:inset 0 -2px 0 rgba(0,0,0,.25)"></div><div style="aspect-ratio:1;border-radius:50%;background:#5d5294;box-shadow:inset 0 -2px 0 rgba(0,0,0,.25)"></div><div style="aspect-ratio:1;border-radius:50%;background:#5d5294;box-shadow:inset 0 -2px 0 rgba(0,0,0,.25)"></div><div style="aspect-ratio:1;border-radius:50%;background:#5d5294;box-shadow:inset 0 -2px 0 rgba(0,0,0,.25)"></div><div style="aspect-ratio:1;border-radius:50%;background:#5d5294;box-shadow:inset 0 -2px 0 rgba(0,0,0,.25)"></div><div style="aspect-ratio:1;border-radius:50%;background:#1b1d29;box-shadow:inset 0 0 0 1px #3f424d"></div><div style="aspect-ratio:1;border-radius:50%;background:#1b1d29;box-shadow:inset 0 0 0 1px #3f424d"></div>
+<div style="aspect-ratio:1;border-radius:50%;background:#1b1d29;box-shadow:inset 0 0 0 1px #3f424d"></div>
+</div>
+<div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:14px">
+<div><div style="font-size:20px;font-weight:500;color:#e9e9ed;letter-spacing:-.01em">Levothyroxine</div><div style="font-size:12.5px;color:#b2b6ca;margin-top:2px">50 mcg · 1 tablet each morning</div></div>
+<div style="text-align:right"><div style="font-size:26px;font-weight:500;color:#e9e9ed;line-height:1;font-variant-numeric:tabular-nums">11</div><div style="font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:#75798c;margin-top:3px">days left</div></div>
+</div>
+<button type="button" style="width:100%;height:44px;margin-top:13px;border:none;border-radius:9px;background:#9184d9;color:#232532;font-size:14.5px;font-weight:500;cursor:pointer;transition:background .15s" style-hover="background:#423a6a">I took my dose</button>
+<div style="font:400 10.5px ui-monospace,Menlo,monospace;color:#595d6c;margin-top:9px">Runs out 22 Aug · last confirmed yesterday 07:58</div>
+</div>
+<div style="width:340px;font-size:11.5px;line-height:1.5;color:#75798c">The foil becomes the identity of the card — you read the pack before the name. Strong for one or two meds, noisier down a long list.</div>
+</div>
+
+<div id="1c" style="display:flex;flex-direction:column;gap:9px">
+<div style="display:flex;align-items:baseline;gap:8px;font:400 11px/1.3 Inter,sans-serif;color:#9397ab"><a href="#1c" style="font:500 10.5px ui-monospace,Menlo,monospace;padding:3px 7px;background:#292b31;color:#e9e9ed;border-radius:5px;text-decoration:none">1c</a>Med card — supply timeline, no foil</div>
+<div style="width:340px;background:#232532;border-radius:9px;padding:14px;box-shadow:0 0 0 1px #3f424d">
+<div style="display:flex;justify-content:space-between;align-items:baseline">
+<div style="font-size:18px;font-weight:500;color:#e9e9ed">Metformin</div>
+<div style="font-size:11px;color:#d2cefd;border:1px solid #5d5294;border-radius:4px;padding:3px 7px">4 days left</div>
+</div>
+<div style="font-size:12.5px;color:#b2b6ca;margin-top:3px">1000 mg MR · 1 tablet with dinner</div>
+<div style="margin-top:15px;height:8px;border-radius:99px;background:#1b1d29;box-shadow:inset 0 0 0 1px #292b31;overflow:hidden"><div style="width:16%;height:100%;background:linear-gradient(90deg,#5d5294,#9184d9)"></div></div>
+<div style="display:flex;justify-content:space-between;margin-top:6px;font:400 10.5px ui-monospace,Menlo,monospace;color:#75798c"><span>9 pills</span><span>reorder now</span><span>15 Aug</span></div>
+<div style="display:flex;gap:7px;margin-top:14px">
+<button type="button" style="flex:2;height:44px;border:none;border-radius:9px;background:#9184d9;color:#232532;font-size:14.5px;font-weight:500;cursor:pointer;transition:background .15s" style-hover="background:#423a6a">I took my dose</button>
+<button type="button" style="flex:1;height:44px;border:1px solid #3f424d;border-radius:9px;background:transparent;color:#b2b6ca;font-size:12.5px;cursor:pointer;transition:background .15s" style-hover="background:#292b31">Add pack</button>
+</div>
+</div>
+<div style="width:340px;font-size:11.5px;line-height:1.5;color:#75798c">Cheapest vertical space and the clearest reorder cue — but it loses the tactile "I already popped that one" check the foil gives.</div>
+</div>
+</div>
+
+<div style="flex:none;display:flex;flex-direction:column;gap:26px;padding-top:4px">
+<div id="1d" style="display:flex;flex-direction:column;gap:9px">
+<div style="display:flex;align-items:baseline;gap:8px;font:400 11px/1.3 Inter,sans-serif;color:#9397ab"><a href="#1d" style="font:500 10.5px ui-monospace,Menlo,monospace;padding:3px 7px;background:#292b31;color:#e9e9ed;border-radius:5px;text-decoration:none">1d</a>Emergency card — inverted, print-first</div>
+<div style="width:360px;background:#f3f5fe;color:#161826;border-radius:9px;overflow:hidden;box-shadow:0 0 0 1px #b2b6ca">
+<div style="padding:14px;border-bottom:2px solid #161826">
+<div style="font:500 9.5px ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:#9184d9">Emergency medication card</div>
+<div style="font-size:25px;font-weight:600;letter-spacing:-.02em;margin-top:8px">Miriam Okonkwo</div>
+<div style="font-size:12.5px;color:#3f424d;margin-top:2px;font-variant-numeric:tabular-nums">04.03.1971 · NHS 485 777 3456 · O+</div>
+</div>
+<div style="padding:12px 14px;background:#e7e5fe;border-bottom:1px solid #b2b6ca">
+<div style="font:500 9.5px ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:#9184d9">Allergies</div>
+<div style="font-size:18px;font-weight:600;margin-top:4px;line-height:1.25">Penicillin — anaphylaxis · Codeine</div>
+</div>
+<div style="padding:8px 14px 12px">
+<div style="display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #cfd3e5"><div><div style="font-size:16px;font-weight:600">Levothyroxine</div><div style="font-size:11.5px;color:#595d6c">hypothyroidism · morning, empty stomach</div></div><div style="font-size:15px;font-weight:500;font-variant-numeric:tabular-nums">50 mcg</div></div>
+<div style="display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #cfd3e5"><div><div style="font-size:16px;font-weight:600">Metformin MR</div><div style="font-size:11.5px;color:#595d6c">type 2 diabetes · with dinner</div></div><div style="font-size:15px;font-weight:500;font-variant-numeric:tabular-nums">1000 mg</div></div>
+<div style="display:flex;justify-content:space-between;padding:9px 0"><div><div style="font-size:16px;font-weight:600">Sertraline</div><div style="font-size:11.5px;color:#595d6c">anxiety · morning</div></div><div style="font-size:15px;font-weight:500;font-variant-numeric:tabular-nums">100 mg</div></div>
+</div>
+<div style="padding:11px 14px;background:#e7e5fe;font-size:12.5px"><span style="font-weight:600">Next of kin</span> Ruth Adeyemi (sister) <span style="font-variant-numeric:tabular-nums">+44 7700 900461</span></div>
+<div style="padding:10px 14px;font-size:10.5px;line-height:1.5;color:#595d6c">Self-reported · not a clinical record · updated 11 Aug 2026</div>
+</div>
+<div style="width:360px;font-size:11.5px;line-height:1.5;color:#75798c">Breaks the dark theme on purpose: this is the one screen also read on paper, at arm's length, under bad ward lighting.</div>
+</div>
+
+<div id="1e" style="display:flex;flex-direction:column;gap:9px">
+<div style="display:flex;align-items:baseline;gap:8px;font:400 11px/1.3 Inter,sans-serif;color:#9397ab"><a href="#1e" style="font:500 10.5px ui-monospace,Menlo,monospace;padding:3px 7px;background:#292b31;color:#e9e9ed;border-radius:5px;text-decoration:none">1e</a>Emergency card — dosing table</div>
+<div style="width:360px;background:#161826;border-radius:9px;overflow:hidden;box-shadow:0 0 0 1px #5d5294">
+<div style="padding:13px 14px;border-bottom:1px solid #3f424d"><div style="font-size:22px;font-weight:500;color:#e9e9ed;letter-spacing:-.02em">Okonkwo, Miriam</div><div style="font:400 11px ui-monospace,Menlo,monospace;color:#9397ab;margin-top:3px">DOB 04.03.1971 · O+ · ALLERGY: PENICILLIN (ANAPH)</div></div>
+<div style="display:grid;grid-template-columns:1.5fr 1fr .9fr;gap:0;font-variant-numeric:tabular-nums">
+<div style="padding:8px 14px;font:500 9.5px ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:#9184d9;background:#1b1d29">Drug</div>
+<div style="padding:8px 8px;font:500 9.5px ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:#9184d9;background:#1b1d29">Dose</div>
+<div style="padding:8px 14px 8px 8px;font:500 9.5px ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:#9184d9;background:#1b1d29">When</div>
+<div style="padding:11px 14px;font-size:15px;color:#e9e9ed;border-top:1px solid #292b31">Levothyroxine</div><div style="padding:11px 8px;font-size:15px;color:#e9e9ed;border-top:1px solid #292b31">50 mcg</div><div style="padding:11px 14px 11px 8px;font-size:13px;color:#b2b6ca;border-top:1px solid #292b31">07:00</div>
+<div style="padding:11px 14px;font-size:15px;color:#e9e9ed;border-top:1px solid #292b31">Metformin MR</div><div style="padding:11px 8px;font-size:15px;color:#e9e9ed;border-top:1px solid #292b31">1000 mg</div><div style="padding:11px 14px 11px 8px;font-size:13px;color:#b2b6ca;border-top:1px solid #292b31">18:30</div>
+<div style="padding:11px 14px;font-size:15px;color:#e9e9ed;border-top:1px solid #292b31">Sertraline</div><div style="padding:11px 8px;font-size:15px;color:#e9e9ed;border-top:1px solid #292b31">100 mg</div><div style="padding:11px 14px 11px 8px;font-size:13px;color:#b2b6ca;border-top:1px solid #292b31">08:00</div>
+</div>
+<div style="padding:11px 14px;border-top:1px solid #3f424d;font-size:12.5px;color:#b2b6ca">Kin: Ruth Adeyemi <span style="color:#e9e9ed;font-variant-numeric:tabular-nums">+44 7700 900461</span> · GP Fairfield Surgery</div>
+<div style="padding:0 14px 13px;font-size:10.5px;line-height:1.5;color:#75798c">Self-reported. Not verified by a clinician.</div>
+</div>
+<div style="width:360px;font-size:11.5px;line-height:1.5;color:#75798c">Scannable in one pass and closest to a drug chart, but the allergy warning has to fight the table for attention.</div>
+</div>
+</div>
+
+</div>
+<p style="margin:26px 0 0;font:400 12px/1.5 Inter,sans-serif;color:#75798c">Try next: "fold <a href="#1c" style="color:#9184d9">1c</a>'s supply bar into the real Today card" · "make the in-app card look like <a href="#1d" style="color:#9184d9">1d</a>" · "show the caregiver's view of someone else's list"</p>
+</section>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const TODAY = new Date(2026, 7, 11);
+
+function fmt(d) { return d.getDate() + ' ' + MONTHS[d.getMonth()]; }
+function plusDays(n) { const d = new Date(TODAY); d.setDate(d.getDate() + n); return d; }
+
+class Component extends DCLogic {
+  state = {
+    tab: 'today',
+    fromLock: false,
+    scan: 'idle',
+    manual: false,
+    toast: '',
+    form: { name: '', purpose: '', perPack: '28', packs: '1', perDay: '1', perDose: '1', warn: '14' },
+    meds: [
+      { id: 'levo', name: 'Levothyroxine', dose: '50 mcg · 1 tablet', cardDose: '50 mcg', purpose: 'hypothyroidism', schedule: '07:00, empty stomach', prescriber: 'Dr H. Whitmore', pharmacy: 'Boots Fairfield', perPack: 28, perDay: 1, perDose: 1, warn: 10, pillsLeft: 11, taken: 1, missed: false, last: 'today 07:04', history: [] },
+      { id: 'metf', name: 'Metformin MR', dose: '1000 mg · 1 tablet', cardDose: '1000 mg', purpose: 'type 2 diabetes', schedule: '18:30, with food', prescriber: 'Dr H. Whitmore', pharmacy: 'Boots Fairfield', perPack: 28, perDay: 1, perDose: 1, warn: 14, pillsLeft: 9, taken: 0, missed: true, last: 'yesterday 18:41', history: [] },
+      { id: 'sert', name: 'Sertraline', dose: '100 mg · 1 tablet', cardDose: '100 mg', purpose: 'generalised anxiety', schedule: '08:00', prescriber: 'Dr A. Bhatt (psychiatry)', pharmacy: 'Boots Fairfield', perPack: 28, perDay: 1, perDose: 1, warn: 10, pillsLeft: 22, taken: 1, missed: false, last: 'today 08:12' }
+    ]
+  };
+
+  toast(msg) {
+    clearTimeout(this._t);
+    this.setState({ toast: msg });
+    this._t = setTimeout(() => this.setState({ toast: '' }), 2600);
+  }
+
+  patch(id, fn, snapshot) {
+    this.setState(s => ({
+      meds: s.meds.map(m => {
+        if (m.id !== id) return m;
+        const next = fn({ ...m });
+        if (snapshot) next.history = (m.history || []).concat([{ pillsLeft: m.pillsLeft, taken: m.taken, last: m.last, missed: m.missed }]);
+        return next;
+      })
+    }));
+  }
+
+  take(m) {
+    if (m.taken >= m.perDay) return;
+    this.patch(m.id, x => {
+      x.pillsLeft = Math.max(0, x.pillsLeft - x.perDose);
+      x.taken = x.taken + 1;
+      x.last = 'today 08:14';
+      x.missed = false;
+      return x;
+    }, true);
+    this.toast('Dose confirmed · ' + m.name + ' · 08:14');
+  }
+
+  undo(m) {
+    const prev = (m.history || [])[(m.history || []).length - 1];
+    if (!prev) { this.toast('Nothing to undo for ' + m.name); return; }
+    this.setState(s => ({
+      meds: s.meds.map(x => x.id === m.id
+        ? { ...x, pillsLeft: prev.pillsLeft, taken: prev.taken, last: prev.last, missed: prev.missed, history: x.history.slice(0, -1) }
+        : x)
+    }));
+    this.toast('Reverted · ' + m.name);
+  }
+
+  addPack(m) {
+    this.patch(m.id, x => { x.pillsLeft = x.pillsLeft + x.perPack; return x; }, true);
+    this.toast('+' + m.perPack + ' pills · ' + m.name);
+  }
+
+  startScan() {
+    const first = !this._scanned;
+    this._scanned = true;
+    this.setState({ scan: 'busy', manual: false });
+    clearTimeout(this._s);
+    this._s = setTimeout(() => this.setState({ scan: first ? 'failed' : 'review' }), first ? 1700 : 2000);
+  }
+
+  confirmScan() {
+    const med = { id: 'amit' + Date.now(), name: 'Amitriptyline', dose: '10 mg · 1 tablet', cardDose: '10 mg', purpose: 'nerve pain', schedule: '21:00', prescriber: 'Dr H. Whitmore', pharmacy: 'Boots Fairfield', perPack: 28, perDay: 1, perDose: 1, warn: 14, pillsLeft: 28, taken: 0, missed: false, last: 'not yet confirmed', history: [] };
+    this.setState(s => ({ meds: s.meds.concat([med]), scan: 'idle', tab: 'today' }));
+    this.toast('Amitriptyline added · confirm tonight\u2019s dose to start the count');
+  }
+
+  submitManual() {
+    const f = this.state.form;
+    const perPack = parseInt(f.perPack, 10) || 28;
+    const packs = parseInt(f.packs, 10) || 1;
+    const med = {
+      id: 'm' + Date.now(),
+      name: f.name.trim() || 'Untitled medication',
+      dose: (f.perDose || '1') + ' tablet per dose',
+      cardDose: f.name.trim() || '—',
+      purpose: f.purpose.trim() || 'not stated',
+      schedule: (f.perDay || '1') + '× daily',
+      prescriber: 'not stated', pharmacy: 'not stated',
+      perPack, perDay: parseInt(f.perDay, 10) || 1, perDose: parseInt(f.perDose, 10) || 1,
+      warn: parseInt(f.warn, 10) || 14,
+      pillsLeft: perPack * packs, taken: 0, missed: false, last: 'not yet confirmed', history: []
+    };
+    this.setState(s => ({ meds: s.meds.concat([med]), manual: false, tab: 'today' }));
+    this.toast(med.name + ' added by hand · check it on your card');
+  }
+
+  setField(k) {
+    return e => {
+      const v = e.target.value;
+      this.setState(s => ({ form: { ...s.form, [k]: v } }));
+    };
+  }
+
+  cellsFor(m) {
+    const size = Math.min(m.perPack, 28);
+    const inSheet = m.pillsLeft === 0 ? 0 : (m.pillsLeft % size === 0 ? size : m.pillsLeft % size);
+    const out = [];
+    for (let i = 0; i < size; i++) {
+      const filled = i < inSheet;
+      out.push({
+        key: i,
+        style: {
+          aspectRatio: '1', borderRadius: '50%',
+          background: filled ? '#5d5294' : 'transparent',
+          boxShadow: filled ? 'inset 0 -2px 0 rgba(0,0,0,.28)' : 'inset 0 0 0 1px #3f424d',
+          transform: filled ? 'scale(1)' : 'scale(.72)',
+          opacity: filled ? 1 : .55,
+          transition: 'transform .32s cubic-bezier(.2,.8,.3,1), opacity .32s, background .32s'
+        }
+      });
+    }
+    return out;
+  }
+
+  renderVals() {
+    const s = this.state;
+    const meds = s.meds.map(m => {
+      const perDayPills = m.perDay * m.perDose;
+      const days = Math.floor(m.pillsLeft / perDayPills);
+      const low = days <= m.warn;
+      const packs = Math.ceil(m.pillsLeft / m.perPack);
+      return {
+        ...m,
+        cells: this.cellsFor(m),
+        done: m.taken >= m.perDay,
+        pending: m.taken < m.perDay,
+        doneLabel: m.perDay > 1 ? 'All ' + m.perDay + ' doses taken today' : 'Dose taken today',
+        chip: low ? days + ' days left' : days + ' days left',
+        chipStyle: {
+          flex: 'none', fontSize: '11px', fontWeight: 500, padding: '4px 8px', borderRadius: '4px',
+          whiteSpace: 'nowrap',
+          color: low ? '#d2cefd' : '#9397ab',
+          border: '1px solid ' + (low ? '#9184d9' : '#3f424d'),
+          background: low ? 'rgba(66,58,106,.5)' : 'transparent'
+        },
+        stockLine: packs > 1 ? packs + ' packs on hand' : m.pillsLeft + ' pills in one pack',
+        runOutLine: 'runs out ' + fmt(plusDays(days)),
+        confirmedLine: 'Last confirmed ' + m.last + (m.missed ? ' · yesterday\u2019s dose missed' : ''),
+        missedLabel: 'Missed a dose yesterday',
+        onTake: () => this.take(m),
+        onUndo: () => this.undo(m),
+        onAddPack: () => this.addPack(m)
+      };
+    });
+
+    const total = s.meds.reduce((a, m) => a + m.perDay, 0);
+    const taken = s.meds.reduce((a, m) => a + Math.min(m.taken, m.perDay), 0);
+    const nextPending = meds.find(m => m.pending);
+
+    const tab = (key, label, icon) => {
+      const active = s.tab === key;
+      return {
+        label, icon: (active ? 'ph-fill ' : 'ph ') + icon,
+        onClick: () => this.setState({ tab: key, fromLock: false }),
+        style: {
+          flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '3px',
+          padding: '7px 0 5px', border: 'none', borderRadius: '9px', cursor: 'pointer',
+          background: active ? '#232532' : 'transparent',
+          color: active ? '#d2cefd' : '#75798c',
+          transition: 'background .15s, color .15s'
+        }
+      };
+    };
+
+    const f = s.form;
+    const perPack = parseInt(f.perPack, 10) || 0;
+    const packs = parseInt(f.packs, 10) || 0;
+    const perDayPills = (parseInt(f.perDay, 10) || 0) * (parseInt(f.perDose, 10) || 0);
+    const previewDays = perDayPills ? Math.floor((perPack * packs) / perDayPills) : 0;
+
+    return {
+      meds,
+      isLock: s.tab === 'lock',
+      isToday: s.tab === 'today',
+      isAdd: s.tab === 'add',
+      isCard: s.tab === 'card',
+      isLockedCard: s.tab === 'card' && s.fromLock,
+      showTabs: s.tab !== 'lock',
+      todayLabel: fmt(TODAY),
+      doseSummary: taken + ' of ' + total + ' doses taken today',
+      nextDue: nextPending ? 'next: ' + nextPending.name : 'all done',
+      progressStyle: { width: (total ? (taken / total) * 100 : 0) + '%', height: '100%', background: '#9184d9', transition: 'width .35s ease' },
+      medCount: s.meds.length + ' active',
+      updatedAt: 'today 08:14',
+      toast: s.toast,
+      tabs: [tab('today', 'Today', 'ph-pill'), tab('add', 'Add', 'ph-plus-circle'), tab('card', 'Emergency', 'ph-first-aid-kit')],
+      goLock: () => this.setState({ tab: 'lock', fromLock: false }),
+      unlock: () => this.setState({ tab: 'today', fromLock: false }),
+      openCardFromLock: () => this.setState({ tab: 'card', fromLock: true }),
+      scanIdle: s.scan === 'idle' && !s.manual,
+      scanBusy: s.scan === 'busy',
+      scanFailed: s.scan === 'failed',
+      scanReview: s.scan === 'review',
+      manualOpen: s.manual,
+      startScan: () => this.startScan(),
+      openManual: () => this.setState({ manual: true, scan: 'idle' }),
+      closeManual: () => this.setState({ manual: false }),
+      confirmScan: () => this.confirmScan(),
+      submitManual: () => this.submitManual(),
+      reviewRows: [
+        { label: 'Medication name', value: 'Amitriptyline 10 mg', tag: 'read', tagStyle: { fontSize: '9.5px', letterSpacing: '.1em', textTransform: 'uppercase', color: '#b5abfc', border: '1px solid #5d5294', borderRadius: '3px', padding: '2px 5px', whiteSpace: 'nowrap' } },
+        { label: 'What it\u2019s for', value: 'nerve pain', tag: 'guessed', tagStyle: { fontSize: '9.5px', letterSpacing: '.1em', textTransform: 'uppercase', color: '#9397ab', border: '1px solid #3f424d', borderRadius: '3px', padding: '2px 5px', whiteSpace: 'nowrap' } },
+        { label: 'Pills per pack', value: '28 tablets', tag: 'read', tagStyle: { fontSize: '9.5px', letterSpacing: '.1em', textTransform: 'uppercase', color: '#b5abfc', border: '1px solid #5d5294', borderRadius: '3px', padding: '2px 5px', whiteSpace: 'nowrap' } },
+        { label: 'Doses per day', value: '1 at night', tag: 'from label', tagStyle: { fontSize: '9.5px', letterSpacing: '.1em', textTransform: 'uppercase', color: '#b5abfc', border: '1px solid #5d5294', borderRadius: '3px', padding: '2px 5px', whiteSpace: 'nowrap' } },
+        { label: 'Pills per dose', value: '1 tablet', tag: 'from label', tagStyle: { fontSize: '9.5px', letterSpacing: '.1em', textTransform: 'uppercase', color: '#b5abfc', border: '1px solid #5d5294', borderRadius: '3px', padding: '2px 5px', whiteSpace: 'nowrap' } }
+      ],
+      fName: f.name, fPurpose: f.purpose, fPerPack: f.perPack, fPacks: f.packs, fPerDay: f.perDay, fPerDose: f.perDose, fWarn: f.warn,
+      setName: this.setField('name'), setPurpose: this.setField('purpose'), setPerPack: this.setField('perPack'),
+      setPacks: this.setField('packs'), setPerDay: this.setField('perDay'), setPerDose: this.setField('perDose'), setWarn: this.setField('warn'),
+      formPreview: previewDays ? (perPack * packs) + ' pills · ' + previewDays + ' days of supply' : 'fill the numbers to see days of supply',
+      share: () => this.toast('Shared as a PDF · link expires in 24 hours'),
+      print: () => this.toast('Sent to printer · wallet size, one side')
+    };
+  }
+}
+
+</script>
+</body>
+</html>

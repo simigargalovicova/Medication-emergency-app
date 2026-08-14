@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm -v)",
+      "Bash([ -d \"$HOME/.nvm\" ])",
+      "Read(//Users/simona/.nvm/versions/**)",
+      "Bash(command -v fnm volta)",
+      "Bash(command -v brew)",
+      "Bash(command -v python3)",
+      "Bash(command -v convert rsvg-convert qlmanage sips)",
+      "Bash(python3 -c \"import cairosvg\")",
+      "Bash(python3 -c \"from PIL import Image; print\\('PIL ok'\\)\")",
+      "Bash(python3 \"/private/tmp/claude-501/-Users-simona-Downloads-medication-emergency-card-app/6cf9d60d-0f4a-47f4-81fe-85775afa0c28/scratchpad/gen_icons.py\")"
+    ]
+  }
+}
