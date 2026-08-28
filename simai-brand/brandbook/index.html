@@ -1,0 +1,760 @@
+<!doctype html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SIMAI — značka</title>
+<meta name="description" content="Značková identita SIMAI: positioning, tón hlasu, farby, typografia a pravidlá použitia.">
+<link rel="icon" href="../logo/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../brand/tokens.css">
+<link rel="stylesheet" href="../brand/brand.css">
+<style>
+  /* Brand book je zároveň dôkaz systému — nepoužíva nič mimo tokenov. */
+
+  .bb-nav {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(5, 6, 9, 0.82);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--okraj);
+  }
+  .bb-nav-in {
+    display: flex; align-items: center; gap: var(--p-5);
+    max-width: var(--sirka-obsah); margin-inline: auto;
+    padding: var(--p-3) var(--p-5);
+  }
+  .bb-nav img { height: 26px; width: auto; flex: none; }
+  .bb-nav ul {
+    display: flex; gap: var(--p-4); list-style: none; margin: 0; padding: 0;
+    overflow-x: auto; scrollbar-width: none;
+  }
+  .bb-nav ul::-webkit-scrollbar { display: none; }
+  .bb-nav a {
+    color: var(--text-tlmeny); text-decoration: none; white-space: nowrap;
+    font-size: var(--size-eyebrow); letter-spacing: 0.12em; text-transform: uppercase;
+  }
+  .bb-nav a:hover { color: var(--text); }
+
+  /* Hero */
+  .bb-hero { padding-block: var(--p-10) var(--p-9); text-align: center; }
+  .bb-hero img { margin-inline: auto; max-width: min(560px, 90vw); }
+  .bb-hero .display { margin-top: var(--p-6); }
+
+  /* Sekcia */
+  .bb-sekcia { padding-block: var(--p-8); border-top: 1px solid var(--okraj); }
+  .bb-hlava { margin-bottom: var(--p-6); }
+  .bb-cislo {
+    font-family: var(--font-mono); font-size: var(--size-eyebrow);
+    color: var(--text-slaby); display: block; margin-bottom: var(--p-2);
+  }
+
+  /* Farebné dlaždice */
+  .farba { border-radius: var(--radius-m); overflow: hidden; border: 1px solid var(--okraj); }
+  .farba-plocha { height: 96px; }
+  .farba-info { padding: var(--p-3); background: var(--bg-povrch); }
+  .farba-nazov { font-weight: 600; font-size: var(--size-maly); }
+  .farba-hex {
+    font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-tlmeny);
+    display: block; margin-top: 2px;
+  }
+  .farba-rola { font-size: 0.78rem; color: var(--text-slaby); display: block; margin-top: var(--p-2); }
+
+  /* Tón hlasu — nie/áno */
+  .par { display: grid; gap: var(--p-4); grid-template-columns: 1fr; }
+  @media (min-width: 720px) { .par { grid-template-columns: 1fr 1fr; } }
+  .par-blok { padding: var(--p-4); border-radius: var(--radius-m); border: 1px solid var(--okraj); }
+  .par-nie { border-color: rgba(171, 157, 149, 0.28); }
+  .par-ano { border-color: rgba(108, 129, 255, 0.34); }
+  .par-stitok {
+    font-size: var(--size-eyebrow); letter-spacing: 0.14em; text-transform: uppercase;
+    display: block; margin-bottom: var(--p-2);
+  }
+  .par-nie .par-stitok { color: var(--text-teply); }
+  .par-ano .par-stitok { color: var(--akcent-text); }
+  .par-blok p { margin: 0; font-size: var(--size-maly); }
+
+  /* Zoznamy */
+  .zoznam { list-style: none; padding: 0; margin: 0; }
+  .zoznam li {
+    padding: var(--p-3) 0; border-bottom: 1px solid var(--okraj);
+    display: flex; gap: var(--p-3); align-items: baseline;
+  }
+  .zoznam li:last-child { border-bottom: 0; }
+  .zoznam .znak { flex: none; font-size: 1rem; line-height: 1.4; }
+  .ano .znak { color: var(--akcent-text); }
+  .nie .znak { color: var(--text-teply); }
+
+  /* Typografická ukážka */
+  .typ-ukazka { padding: var(--p-4) 0; border-bottom: 1px solid var(--okraj); }
+  .typ-meta {
+    font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-slaby);
+    display: block; margin-bottom: var(--p-2);
+  }
+
+  /* Služby */
+  .sluzba-nazov { font-family: var(--font-display); letter-spacing: 0.08em; font-size: 1.35rem; }
+  .sluzba-nazov b { font-weight: 400; color: var(--text-teply); }
+
+  /* Tabuľka */
+  .tab { width: 100%; border-collapse: collapse; font-size: var(--size-maly); }
+  .tab th, .tab td { text-align: left; padding: var(--p-3); border-bottom: 1px solid var(--okraj); }
+  .tab th { font-weight: 600; color: var(--text-tlmeny); font-size: var(--size-eyebrow);
+            letter-spacing: 0.1em; text-transform: uppercase; }
+  .tab code { font-family: var(--font-mono); font-size: 0.82em; }
+  .tab-obal { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+  /* Citát / veľká myšlienka */
+  .myslienka {
+    font-family: var(--font-display); font-weight: 200;
+    font-size: var(--size-h2); line-height: 1.3; letter-spacing: 0.04em;
+    max-width: 24ch; margin: var(--p-6) 0;
+  }
+
+  .pata { padding-block: var(--p-7); border-top: 1px solid var(--okraj); color: var(--text-slaby); font-size: var(--size-maly); }
+</style>
+</head>
+<body>
+
+<nav class="bb-nav">
+  <div class="bb-nav-in">
+    <img src="../logo/simai-lockup-horizontal.svg" alt="SIMAI">
+    <ul>
+      <li><a href="#zaklad">Základ</a></li>
+      <li><a href="#myslienka">Myšlienka</a></li>
+      <li><a href="#hlas">Hlas</a></li>
+      <li><a href="#sluzby">Služby</a></li>
+      <li><a href="#farby">Farby</a></li>
+      <li><a href="#pismo">Písmo</a></li>
+      <li><a href="#logo">Logo</a></li>
+      <li><a href="#obraz">Obraz</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="bb-hero obal">
+  <img src="../logo/simai-logo-master.png" alt="SIMAI">
+  <p class="display dva-materialy">Značka</p>
+  <p class="lead" style="margin-inline:auto;margin-top:var(--p-4)">
+    Ako SIMAI vyzerá, ako hovorí a podľa čoho sa pozná. Toto nie je dekorácia —
+    je to sada rozhodnutí, ktoré nemusíš robiť odznova pri každom poste, ponuke a slajde.
+  </p>
+</header>
+
+<!-- ================================================================== -->
+<section class="bb-sekcia obal" id="zaklad">
+  <div class="bb-hlava">
+    <span class="bb-cislo">01</span>
+    <h2>Kde stojíš</h2>
+  </div>
+
+  <p class="lead">
+    Väčšina firiem okolo teba predáva <em>nástroj</em>. Ty predávaš <em>schopnosť</em>.
+    To je celý rozdiel a treba ho povedať nahlas.
+  </p>
+
+  <div class="karta karta-teply" style="margin-block:var(--p-5)">
+    <span class="eyebrow">Positioning</span>
+    <p style="font-size:var(--size-lead);line-height:1.5;margin:0">
+      Pre <strong>majiteľov malých firiem a profesionálov</strong>, ktorí tušia, že im
+      AI môže ušetriť hodiny týždenne, ale nevedia kde začať, je <strong>SIMAI</strong>
+      konzultantka a lektorka, ktorá AI pretaví do <strong>konkrétnych krokov v ich
+      vlastnej práci</strong>. Na rozdiel od agentúr, ktoré dodajú nástroj a odídu,
+      SIMAI odovzdáva zručnosť — <strong>po spolupráci to zvládaš sám.</strong>
+    </p>
+  </div>
+
+  <div class="mriezka">
+    <div class="karta">
+      <span class="eyebrow">Pre koho</span>
+      <p class="maly tlmeny" style="margin:0">Majitelia firiem do ~50 ľudí a jednotlivci,
+      ktorí pracujú s textom, dátami a klientmi: marketéri, právnici, účtovníci,
+      lekári, konzultanti, freelanceri.</p>
+    </div>
+    <div class="karta">
+      <span class="eyebrow">Čo riešiš</span>
+      <p class="maly tlmeny" style="margin:0">Nie „digitálnu transformáciu". Riešiš
+      konkrétne hodiny, ktoré niekto každý týždeň stratí na práci, ktorú robiť nemusí.</p>
+    </div>
+    <div class="karta">
+      <span class="eyebrow">Prečo ti veriť</span>
+      <p class="maly tlmeny" style="margin:0">Pracuješ v ich nástrojoch a na ich
+      úlohách, nie na cvičných príkladoch. Odchádzaš, keď to vedia bez teba —
+      a to je zámer, nie strata klienta.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================== -->
+<section class="bb-sekcia obal" id="myslienka">
+  <div class="bb-hlava">
+    <span class="bb-cislo">02</span>
+    <h2>Dva materiály</h2>
+  </div>
+
+  <p class="lead">
+    Značková myšlienka neprišla zvonku — už je v tvojom logu. „S" je z dvoch hmôt:
+    <strong>teplého matného kameňa</strong> a <strong>chladného priehľadného skla</strong>.
+    Nestoja vedľa seba. Sú spojené do <strong>jedného neprerušeného ťahu</strong>.
+  </p>
+
+  <div class="mriezka" style="margin-block:var(--p-5)">
+    <div class="karta karta-teply">
+      <span class="eyebrow">Teplý kameň — človek</span>
+      <p class="maly" style="margin:0">Skúsenosť. Úsudok. Kontext. Zodpovednosť za
+      výsledok. To, čo AI nemá a mať nebude.</p>
+    </div>
+    <div class="karta">
+      <span class="eyebrow" style="color:var(--akcent-text)">Sklo — AI</span>
+      <p class="maly" style="margin:0">Rýchlosť. Priehľadnosť. Škála. Neúnavnosť.
+      To, čo človek sám neutiahne.</p>
+    </div>
+  </div>
+
+  <p class="myslienka dva-materialy">Človek a AI v jednom ťahu.</p>
+
+  <p class="tlmeny">
+    Z tejto vety vychádza všetko ostatné: prečo je paleta zároveň teplá aj chladná,
+    prečo sa nikdy nehovorí „AI to spraví za teba", a prečo na fotkách nie sú roboty,
+    ale ruky.
+  </p>
+
+  <h3 style="margin-top:var(--p-7)">Čím sa odlišuješ</h3>
+  <p class="tlmeny">
+    Deväť z desiatich AI firiem vyzerá rovnako: fialový gradient, plošné spoje,
+    svietiaci mozog, robotická ruka podávajúca si ruku s ľudskou. Je to vizuálny šum,
+    v ktorom sa nedá zapamätať nikto.
+  </p>
+
+  <div class="par">
+    <div class="par-blok par-nie">
+      <span class="par-stitok">Čo robia ostatní</span>
+      <ul class="zoznam nie maly" style="margin-top:var(--p-2)">
+        <li><span class="znak">✕</span><span>Fialové a neónové gradienty</span></li>
+        <li><span class="znak">✕</span><span>Plošné spoje, siete uzlov, „matrix" pozadia</span></li>
+        <li><span class="znak">✕</span><span>Roboty a humanoidi</span></li>
+        <li><span class="znak">✕</span><span>Svietiace mozgy a žiarovky</span></li>
+        <li><span class="znak">✕</span><span>Studená modrá bez štipky tepla</span></li>
+      </ul>
+    </div>
+    <div class="par-blok par-ano">
+      <span class="par-stitok">Čo robíš ty</span>
+      <ul class="zoznam ano maly" style="margin-top:var(--p-2)">
+        <li><span class="znak">→</span><span>Takmer čierne plátno a veľa ticha okolo obsahu</span></li>
+        <li><span class="znak">→</span><span>Skutočné materiály — kameň, sklo, svetlo</span></li>
+        <li><span class="znak">→</span><span>Ruky, stoly, obrazovky s reálnou prácou</span></li>
+        <li><span class="znak">→</span><span>Tenké prestrkané verzálky, editoriálny pokoj</span></li>
+        <li><span class="znak">→</span><span><strong>Teplo</strong> — to nemá z konkurencie nikto</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <p class="tlmeny maly" style="margin-top:var(--p-5)">
+    Šampanská farba je tvoja najcennejšia vizuálna vlastnosť. Je to jediná vec
+    v celej palete, ktorú by si žiadna iná AI firma netrúfla použiť — a práve preto
+    ťa podľa nej spoznajú. Neškrtaj ju, keď bude treba niečo zjednodušiť.
+  </p>
+</section>
+
+<!-- ================================================================== -->
+<section class="bb-sekcia obal" id="hlas">
+  <div class="bb-hlava">
+    <span class="bb-cislo">03</span>
+    <h2>Ako hovoríš</h2>
+  </div>
+
+  <h3>Claim</h3>
+  <p class="myslienka" style="margin-top:var(--p-3)">AI, ktorá pracuje pre teba.</p>
+  <p class="tlmeny maly">
+    Hlavný claim. Krátky, po slovensky, bez cudzieho slova. Dôraz je na
+    <em>pre teba</em> — nie ty pre ňu, nie ona namiesto teba.
+  </p>
+
+  <div class="tab-obal" style="margin-top:var(--p-5)">
+  <table class="tab">
+    <thead><tr><th>Kde</th><th>Veta</th></tr></thead>
+    <tbody>
+      <tr><td>Web, hlavný</td><td>AI, ktorá pracuje pre teba.</td></tr>
+      <tr><td>Školenia</td><td>Nie nástroje. Návyky.</td></tr>
+      <tr><td>Konzultácie</td><td>Z AI spravíme tvoju výhodu.</td></tr>
+      <tr><td>O značke</td><td>Človek a AI v jednom ťahu.</td></tr>
+      <tr><td>Podpis, záver</td><td>Ostaň človekom. Zrýchli sa.</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3 style="margin-top:var(--p-7)">Štyri pravidlá</h3>
+
+  <h4 class="eyebrow" style="margin-top:var(--p-5)">01 — Konkrétne, nie kúzelne</h4>
+  <div class="par">
+    <div class="par-blok par-nie">
+      <span class="par-stitok">Takto nie</span>
+      <p>„Revolučná AI transformácia, ktorá odomkne potenciál vášho biznisu."</p>
+    </div>
+    <div class="par-blok par-ano">
+      <span class="par-stitok">Takto áno</span>
+      <p>„Za dve hodiny prestaneš prepisovať faktúry ručne. Ukážem ti presne ako."</p>
+    </div>
+  </div>
+
+  <h4 class="eyebrow" style="margin-top:var(--p-6)">02 — Bez žargónu a hype</h4>
+  <div class="par">
+    <div class="par-blok par-nie">
+      <span class="par-stitok">Takto nie</span>
+      <p>„Implementujeme LLM riešenie s RAG architektúrou pre vašu knowledge base."</p>
+    </div>
+    <div class="par-blok par-ano">
+      <span class="par-stitok">Takto áno</span>
+      <p>„Spravíme chatbota, ktorý pozná vaše interné smernice a vie z nich odpovedať."</p>
+    </div>
+  </div>
+  <p class="maly slaby" style="margin-top:var(--p-3)">
+    <strong>Slová, ktoré nepoužívaš:</strong> revolučný · disruptívny · game-changer ·
+    synergia · na kľúč · odomknúť potenciál · posunúť na ďalší level · cutting-edge ·
+    holistický · ekosystém riešení · AI-powered · nextgen
+  </p>
+
+  <h4 class="eyebrow" style="margin-top:var(--p-6)">03 — Priznaj limity</h4>
+  <div class="par">
+    <div class="par-blok par-nie">
+      <span class="par-stitok">Takto nie</span>
+      <p>„AI zvládne všetko, stačí sa jej opýtať."</p>
+    </div>
+    <div class="par-blok par-ano">
+      <span class="par-stitok">Takto áno</span>
+      <p>„AI si občas vymýšľa. Naučím ťa spoznať kedy — a čo si vždy overiť."</p>
+    </div>
+  </div>
+  <p class="maly slaby" style="margin-top:var(--p-3)">
+    Toto je tvoj najsilnejší nástroj dôvery. Klienti sú zavalení sľubmi. Ten, kto
+    ako prvý povie, čo AI <em>nedokáže</em>, pôsobí ako jediný, kto vie, o čom hovorí.
+  </p>
+
+  <h4 class="eyebrow" style="margin-top:var(--p-6)">04 — Hovor v ich práci, nie v technológii</h4>
+  <div class="par">
+    <div class="par-blok par-nie">
+      <span class="par-stitok">Takto nie</span>
+      <p>„Naučíte sa prompt engineering a základy generatívnej AI."</p>
+    </div>
+    <div class="par-blok par-ano">
+      <span class="par-stitok">Takto áno</span>
+      <p>„Napíšeš ponuku za 10 minút namiesto hodiny. A bude znieť ako ty."</p>
+    </div>
+  </div>
+
+  <h3 style="margin-top:var(--p-7)">Tykáš, alebo vykáš?</h3>
+  <p class="tlmeny">
+    Otázka, ktorá rozhodne o polovici dojmu. Pravidlo je jednoduché
+    a drž sa ho — nekonzistentnosť pôsobí horšie než ktorákoľvek z možností.
+  </p>
+  <div class="tab-obal">
+  <table class="tab">
+    <thead><tr><th>Kde</th><th>Ako</th><th>Prečo</th></tr></thead>
+    <tbody>
+      <tr><td>Web, social, newsletter</td><td><strong>Tykanie</strong></td><td>Je to osobná značka, nie korporát. Tykanie robí z lektora človeka.</td></tr>
+      <tr><td>Prvý e-mail firme</td><td><strong>Vykanie</strong></td><td>Kým ťa nepoznajú, tykanie pôsobí dotieravo.</td></tr>
+      <tr><td>Firemné školenie, ponuka</td><td><strong>Vykanie</strong></td><td>Rozhoduje o ňom niekto, kto ťa nevidel.</td></tr>
+      <tr><td>Priamo na školení</td><td><strong>Tykanie</strong> — ale spýtaj sa</td><td>„Môžeme si tykať?" na úvod. Skoro vždy áno a hneď sa uvoľní atmosféra.</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3 style="margin-top:var(--p-7)">Ako znieš v jednej vete</h3>
+  <p class="tlmeny">
+    Ako kolegyňa, ktorá to už vyskúšala a nemá dôvod ti nič nahovárať —
+    nie ako predajca a nie ako univerzitný prednášajúci.
+  </p>
+</section>
+
+<!-- ================================================================== -->
+<section class="bb-sekcia obal" id="sluzby">
+  <div class="bb-hlava">
+    <span class="bb-cislo">04</span>
+    <h2>Služby</h2>
+  </div>
+  <p class="lead">
+    Slovenské názvy namiesto „Basic / Pro / Enterprise". Sú konkrétne, dajú sa
+    vysloviť v telefóne a nikto iný ich nemá.
+  </p>
+
+  <div class="mriezka" style="margin-top:var(--p-5)">
+    <div class="karta">
+      <p class="sluzba-nazov">SIMAI <b>Štart</b></p>
+      <p class="maly tlmeny">90 minút. Prejdeme tvoj bežný týždeň a nájdeme
+      tri miesta, kde ti AI ušetrí najviac času. Odchádzaš so zoznamom, nie s ponukou.</p>
+      <span class="stitok stitok-teply">Vstupná brána</span>
+    </div>
+    <div class="karta">
+      <p class="sluzba-nazov">SIMAI <b>Dielňa</b></p>
+      <p class="maly tlmeny">Pol dňa až deň s tímom. Pracuje sa na ich vlastných
+      úlohách, nie na cvičných. Každý odchádza s niečím, čo už funguje.</p>
+      <span class="stitok stitok-teply">Tímy</span>
+    </div>
+    <div class="karta">
+      <p class="sluzba-nazov">SIMAI <b>Kurz</b></p>
+      <p class="maly tlmeny">Niekoľko týždňov po kúskoch. Pre jednotlivcov, ktorí
+      to chcú vedieť poriadne a nie raz vidieť. Úlohy medzi stretnutiami.</p>
+      <span class="stitok stitok-teply">Jednotlivci</span>
+    </div>
+    <div class="karta">
+      <p class="sluzba-nazov">SIMAI <b>Sprint</b></p>
+      <p class="maly tlmeny">2–4 týždne, jeden konkrétny proces nasadený od začiatku
+      do konca. Nie prezentácia o možnostiach — funkčná vec v prevádzke.</p>
+      <span class="stitok stitok-teply">Nasadenie</span>
+    </div>
+    <div class="karta">
+      <p class="sluzba-nazov">SIMAI <b>Sprievod</b></p>
+      <p class="maly tlmeny">Mesačná podpora pre tých, čo už začali. Otázky priebežne,
+      raz mesačne spoločné sedenie. Pre firmy, ktoré nechcú zostať samy.</p>
+      <span class="stitok stitok-teply">Dlhodobo</span>
+    </div>
+  </div>
+
+  <p class="maly slaby" style="margin-top:var(--p-5)">
+    Názvy skloňuj prirodzene („na Dielni", „po Štarte"). Vždy s predradeným SIMAI
+    pri prvom použití v dokumente, potom stačí samotné slovo.
+  </p>
+</section>
+
+<!-- ================================================================== -->
+<section class="bb-sekcia obal" id="farby">
+  <div class="bb-hlava">
+    <span class="bb-cislo">05</span>
+    <h2>Farby</h2>
+  </div>
+  <p class="lead">
+    Žiadna z týchto farieb nie je vymyslená. Všetky sú namerané priamo z tvojho loga —
+    z telesných tónov materiálov, nie z odleskov.
+  </p>
+
+  <div class="mriezka" style="margin-top:var(--p-5)">
+    <div class="farba">
+      <div class="farba-plocha" style="background:#050609"></div>
+      <div class="farba-info"><span class="farba-nazov">Obsidián</span>
+        <code class="farba-hex">#050609</code>
+        <span class="farba-rola">Základné plátno. Pozadie všetkého.</span></div>
+    </div>
+    <div class="farba">
+      <div class="farba-plocha" style="background:#101218"></div>
+      <div class="farba-info"><span class="farba-nazov">Uhoľ</span>
+        <code class="farba-hex">#101218</code>
+        <span class="farba-rola">Karty a panely — o stupeň nad plátnom.</span></div>
+    </div>
+    <div class="farba">
+      <div class="farba-plocha" style="background:#AB9D95"></div>
+      <div class="farba-info"><span class="farba-nazov">Šampanské</span>
+        <code class="farba-hex">#AB9D95</code>
+        <span class="farba-rola">Teplý akcent. Ľudská strana značky.</span></div>
+    </div>
+    <div class="farba">
+      <div class="farba-plocha" style="background:#ECE3DE"></div>
+      <div class="farba-info"><span class="farba-nazov">Piesok</span>
+        <code class="farba-hex">#ECE3DE</code>
+        <span class="farba-rola">Svetlý režim, tlač, dokumenty.</span></div>
+    </div>
+    <div class="farba">
+      <div class="farba-plocha" style="background:#5C5045"></div>
+      <div class="farba-info"><span class="farba-nazov">Bronz</span>
+        <code class="farba-hex">#5C5045</code>
+        <span class="farba-rola">Hlboká teplá. Text na Piesku.</span></div>
+    </div>
+    <div class="farba">
+      <div class="farba-plocha" style="background:#4D5874"></div>
+      <div class="farba-info"><span class="farba-nazov">Sklo</span>
+        <code class="farba-hex">#4D5874</code>
+        <span class="farba-rola">Okraje a vlásočnice. Nikdy text.</span></div>
+    </div>
+    <div class="farba">
+      <div class="farba-plocha" style="background:#9CAFDA"></div>
+      <div class="farba-info"><span class="farba-nazov">Ľad</span>
+        <code class="farba-hex">#9CAFDA</code>
+        <span class="farba-rola">Sekundárny text. Fokusový prstenec.</span></div>
+    </div>
+    <div class="farba">
+      <div class="farba-plocha" style="background:#505FF8"></div>
+      <div class="farba-info"><span class="farba-nazov">Signál</span>
+        <code class="farba-hex">#505FF8</code>
+        <span class="farba-rola">Tlačidlá a veľké akcenty. Pozor nižšie.</span></div>
+    </div>
+    <div class="farba">
+      <div class="farba-plocha" style="background:#6C81FF"></div>
+      <div class="farba-info"><span class="farba-nazov">Signál jasný</span>
+        <code class="farba-hex">#6C81FF</code>
+        <span class="farba-rola">Odkazy a malý akcentový text.</span></div>
+    </div>
+  </div>
+
+  <div class="karta" style="margin-top:var(--p-6);border-color:rgba(108,129,255,.34)">
+    <span class="eyebrow" style="color:var(--akcent-text)">Pravidlo, ktoré sa ľahko poruší</span>
+    <p style="margin:0 0 var(--p-3)">
+      <strong>Signál <code class="mono">#505FF8</code> nepatrí na malý text.</strong>
+      Na Obsidiáne má kontrast 4.18:1 — to stačí na tlačidlá a veľké nadpisy (limit 3:1),
+      ale nie na bežný text (limit 4.5:1). Ľudia s horším zrakom ho na tmavom prečítajú ťažko.
+    </p>
+    <p class="maly tlmeny" style="margin:0">
+      → Na odkazy a malý akcentový text ber <strong>Signál jasný</strong>
+      <code class="mono">#6C81FF</code> (6.00:1). Na výplň tlačidla je Signál v poriadku,
+      biely text na ňom dá 4.80:1.
+    </p>
+  </div>
+
+  <h3 style="margin-top:var(--p-7)">Overené, nie odhadnuté</h3>
+  <p class="tlmeny maly">
+    Všetkých 22 farebných párov, ktoré značka používa, je otestovaných proti WCAG 2.1.
+    Keď paletu zmeníš, spusti <code class="mono">node brand/contrast-check.mjs</code>
+    a hneď uvidíš, čo prestalo vyhovovať.
+  </p>
+  <div class="tab-obal">
+  <table class="tab">
+    <thead><tr><th>Kombinácia</th><th>Kontrast</th><th>Verdikt</th></tr></thead>
+    <tbody>
+      <tr><td>Biela na Obsidiáne</td><td><code>20.09:1</code></td><td>Základný text</td></tr>
+      <tr><td>Ľad na Obsidiáne</td><td><code>9.22:1</code></td><td>Sekundárny text</td></tr>
+      <tr><td>Šampanské na Obsidiáne</td><td><code>7.71:1</code></td><td>Teplé nadpisy</td></tr>
+      <tr><td>Signál jasný na Obsidiáne</td><td><code>6.00:1</code></td><td>Odkazy</td></tr>
+      <tr><td>Biela na Signále</td><td><code>4.80:1</code></td><td>Text v tlačidle</td></tr>
+      <tr><td>Signál na Obsidiáne</td><td><code>4.18:1</code></td><td>Len veľký text a UI</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3 style="margin-top:var(--p-7)">Ako farby miešať</h3>
+  <ul class="zoznam ano">
+    <li><span class="znak">→</span><span><strong>Deväť dielov ticha, jeden diel farby.</strong> Väčšina plochy je Obsidián. Akcent funguje len preto, že je vzácny.</span></li>
+    <li><span class="znak">→</span><span><strong>Teplé a chladné sa nemiešajú do kaše.</strong> Šampanské a Signál patria na opačné konce kompozície, nie vedľa seba.</span></li>
+    <li><span class="znak">→</span><span><strong>Gradient „dva materiály" raz na obrazovku.</strong> Je to podpis, nie výplň.</span></li>
+    <li><span class="znak">→</span><span><strong>Teplá farba pre ľudské témy</strong> (o mne, prístup, referencie), <strong>Signál pre akciu</strong> (tlačidlá, odkazy).</span></li>
+  </ul>
+</section>
+
+<!-- ================================================================== -->
+<section class="bb-sekcia obal" id="pismo">
+  <div class="bb-hlava">
+    <span class="bb-cislo">06</span>
+    <h2>Písmo</h2>
+  </div>
+
+  <div class="typ-ukazka">
+    <span class="typ-meta">Jost 200–300 · verzálky · prestrkanie 0.14em · nadpisy a display</span>
+    <p class="display" style="font-size:var(--size-h1)">Zrýchli sa</p>
+  </div>
+  <div class="typ-ukazka">
+    <span class="typ-meta">Instrument Sans 400 · bežný text</span>
+    <p style="margin:0">Väčšina ľudí nepotrebuje vedieť, ako AI funguje vnútri.
+    Potrebuje vedieť, ktoré tri veci zo svojho týždňa jej môže pokojne dať —
+    a ktorú jednu jej nesmie dať nikdy.</p>
+  </div>
+  <div class="typ-ukazka">
+    <span class="typ-meta">Instrument Sans 600 · zvýraznenie</span>
+    <p style="margin:0;font-weight:600">Odchádzam, keď to vieš bez mňa.</p>
+  </div>
+  <div class="typ-ukazka">
+    <span class="typ-meta">JetBrains Mono 400 · ukážky promptov v materiáloch</span>
+    <p class="mono tlmeny" style="margin:0">Zhrň tento zápis do 5 bodov pre klienta,
+    ktorý nebol na stretnutí.</p>
+  </div>
+
+  <div class="karta" style="margin-top:var(--p-6)">
+    <span class="eyebrow">Prečo práve tieto</span>
+    <p class="maly tlmeny" style="margin:0 0 var(--p-3)">
+      <strong>Jost</strong> je najbližšie dostupné písmo k tenkému geometrickému rezu
+      v tvojom wordmarku. Keď ho vysádžeš verzálkami s prestrkaním, nadpisy a logo
+      vyzerajú ako jedna rodina.
+    </p>
+    <p class="maly tlmeny" style="margin:0 0 var(--p-3)">
+      <strong>Instrument Sans</strong> namiesto všadeprítomného Inter — je o odtieň
+      teplejšia a menej „technická", čo drží pohromade s bronzovou stranou značky.
+    </p>
+    <p class="maly tlmeny" style="margin:0">
+      Obe sú zadarmo na Google Fonts. Nemusíš nič kupovať a môžeš ich dať komukoľvek,
+      kto pre teba niečo vyrába.
+    </p>
+  </div>
+
+  <h3 style="margin-top:var(--p-7)">Pravidlá sadzby</h3>
+  <ul class="zoznam ano">
+    <li><span class="znak">→</span><span><strong>Prestrkanie len na verzálkach.</strong> V bežnom texte pôsobí neprofesionálne.</span></li>
+    <li><span class="znak">→</span><span><strong>Riadok najviac ~68 znakov.</strong> Širší text sa zle číta a oko stráca riadok.</span></li>
+    <li><span class="znak">→</span><span><strong>Jost nikdy na dlhý text.</strong> Je to display písmo — nad tri riadky unavuje.</span></li>
+    <li><span class="znak">→</span><span><strong>Žiadna kurzíva v Jost.</strong> Zvýrazňuj polotučným v Instrument Sans.</span></li>
+  </ul>
+</section>
+
+<!-- ================================================================== -->
+<section class="bb-sekcia obal" id="logo">
+  <div class="bb-hlava">
+    <span class="bb-cislo">07</span>
+    <h2>Logo</h2>
+  </div>
+
+  <div class="mriezka" style="margin-top:var(--p-5)">
+    <div class="karta" style="text-align:center">
+      <img src="../logo/simai-lockup-horizontal.svg" alt="Horizontálny lockup"
+           style="width:100%;max-width:240px;margin:var(--p-4) auto">
+      <span class="eyebrow" style="margin-top:var(--p-4)">Horizontálny</span>
+      <p class="maly slaby" style="margin:0">Hlavička webu, podpis, hlavičkový papier. Min. 120 px.</p>
+    </div>
+    <div class="karta" style="text-align:center">
+      <img src="../logo/simai-lockup-vertical.svg" alt="Vertikálny lockup"
+           style="height:130px;width:auto;margin:var(--p-4) auto">
+      <span class="eyebrow" style="margin-top:var(--p-4)">Vertikálny</span>
+      <p class="maly slaby" style="margin:0">Social, profilovky, titulné slajdy. Min. 96 px.</p>
+    </div>
+    <div class="karta" style="text-align:center">
+      <img src="../logo/simai-monogram-flat.svg" alt="Monogram"
+           style="height:130px;width:auto;margin:var(--p-4) auto">
+      <span class="eyebrow" style="margin-top:var(--p-4)">Monogram</span>
+      <p class="maly slaby" style="margin:0">Avatar, watermark, favicon. Min. 24 px.</p>
+    </div>
+  </div>
+
+  <div class="karta karta-teply" style="margin-top:var(--p-6)">
+    <span class="eyebrow">Detail, ktorý sa nesmie stratiť</span>
+    <p style="margin:0">
+      <strong>Písmeno „A" nemá priečku.</strong> Sú to len dva ťahy zbiehajúce sa
+      do hrotu. Keby ti niekto niekedy prepisoval logo bežným fontom, priečka sa
+      vráti — a wordmark stratí tvár. Toto je jedna z mála vecí, podľa ktorých je
+      značka na prvý pohľad rozpoznateľná.
+    </p>
+  </div>
+
+  <h3 style="margin-top:var(--p-7)">Ochranná zóna a veľkosti</h3>
+  <p class="tlmeny">
+    Okolo loga nechaj zo všetkých strán voľno <strong>rovné výške písmena „S"
+    vo wordmarku</strong>. Nič doň nevstupuje — ani text, ani obrázok, ani okraj stránky.
+  </p>
+
+  <div class="tab-obal">
+  <table class="tab">
+    <thead><tr><th>Variant</th><th>Min. digitálne</th><th>Min. tlač</th></tr></thead>
+    <tbody>
+      <tr><td>Horizontálny lockup</td><td>120 px</td><td>30 mm</td></tr>
+      <tr><td>Vertikálny lockup</td><td>96 px</td><td>24 mm</td></tr>
+      <tr><td>Monogram</td><td>24 px</td><td>8 mm</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="maly slaby">
+    Keď je menej miesta, <strong>použi monogram</strong> — nezmenšuj lockup pod limit.
+  </p>
+
+  <h3 style="margin-top:var(--p-7)">Čo s logom nikdy nerobiť</h3>
+  <ul class="zoznam nie">
+    <li><span class="znak">✕</span><span><strong>Neprefarbovať.</strong> Ani „len pre túto jednu kampaň".</span></li>
+    <li><span class="znak">✕</span><span><strong>Nenaťahovať a neotáčať.</strong> Mierka vždy proporčne.</span></li>
+    <li><span class="znak">✕</span><span><strong>Nepridávať tieň, žiaru ani obrys.</strong> Značka má vlastné svetlo; každý efekt navyše ju zašpiní.</span></li>
+    <li><span class="znak">✕</span><span><strong>Nerozdeľovať lockup.</strong> Pomer „S" k nápisu aj medzera sú dané.</span></li>
+    <li><span class="znak">✕</span><span><strong>Neklásť render na svetlý podklad.</strong> Na to je jednofarebná verzia.</span></li>
+    <li><span class="znak">✕</span><span><strong>Nedávať do rámčeka ani do bubliny.</strong></span></li>
+    <li><span class="znak">✕</span><span><strong>Neklásť na rušnú fotku.</strong> Ak musí ísť na fotku, podlož tmavú plochu.</span></li>
+  </ul>
+</section>
+
+<!-- ================================================================== -->
+<section class="bb-sekcia obal" id="obraz">
+  <div class="bb-hlava">
+    <span class="bb-cislo">08</span>
+    <h2>Obraz a pohyb</h2>
+  </div>
+
+  <h3>Fotografia</h3>
+  <p class="lead">
+    Pravidlo číslo jedna: <strong>žiadne stock roboty.</strong> Nič neubije
+    dôveryhodnosť AI konzultanta rýchlejšie než modrý humanoid podávajúci si ruku
+    s človekom.
+  </p>
+
+  <div class="par" style="margin-top:var(--p-5)">
+    <div class="par-blok par-ano">
+      <span class="par-stitok">Fotíš</span>
+      <ul class="zoznam ano maly">
+        <li><span class="znak">→</span><span>Ruky pri práci — na klávesnici, pri poznámkach, pri káve</span></li>
+        <li><span class="znak">→</span><span>Skutočné pracoviská tvojich klientov, nie štúdio</span></li>
+        <li><span class="znak">→</span><span>Teba pri školení — pri tabuli, medzi ľuďmi</span></li>
+        <li><span class="znak">→</span><span>Obrazovky s reálnou prácou (rozmazané citlivé údaje)</span></li>
+        <li><span class="znak">→</span><span>Makro materiálov — kameň, sklo, kov, papier</span></li>
+      </ul>
+    </div>
+    <div class="par-blok par-nie">
+      <span class="par-stitok">Nikdy</span>
+      <ul class="zoznam nie maly">
+        <li><span class="znak">✕</span><span>Roboty, humanoidi, androidi</span></li>
+        <li><span class="znak">✕</span><span>Svietiace mozgy, žiarovky, „neurónové siete"</span></li>
+        <li><span class="znak">✕</span><span>Plošné spoje a padajúci zelený kód</span></li>
+        <li><span class="znak">✕</span><span>Usmiate stock tímy v zasadačke</span></li>
+        <li><span class="znak">✕</span><span>Ruka dotýkajúca sa priehľadného „HUD" rozhrania</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="karta" style="margin-top:var(--p-5)">
+    <span class="eyebrow">Ako to má vyzerať</span>
+    <p class="maly tlmeny" style="margin:0">
+      Tmavo. Jeden zdroj svetla zboku, tak ako svieti tvoje logo. Teplé svetlo
+      na ľuďoch, chladné na obrazovkách — je to tá istá dvojica materiálov, len
+      vo fotke. Veľa priestoru okolo hlavného objektu. Radšej menej fotiek
+      a lepších než galéria.
+    </p>
+  </div>
+
+  <div class="karta karta-teply" style="margin-top:var(--p-4)">
+    <span class="eyebrow">Najsilnejší obrazový materiál, aký máš</span>
+    <p class="maly" style="margin:0">
+      Screenshot skutočnej práce klienta — pred a po. „Takto to trvalo 40 minút,
+      takto 4." Žiadna fotka nikdy nepresvedčí tak ako toto. Pýtaj si od klientov
+      povolenie ukázať výsledok hneď na začiatku spolupráce, nie potom.
+    </p>
+  </div>
+
+  <h3 style="margin-top:var(--p-7)">Pohyb</h3>
+  <p class="tlmeny">
+    Kameň a sklo sú ťažké materiály. Aj pohyb značky je ťažký — pomalý, plynulý,
+    s dobehom. Nikdy pruženie, nikdy poskakovanie.
+  </p>
+  <div class="tab-obal">
+  <table class="tab">
+    <thead><tr><th>Čo</th><th>Hodnota</th></tr></thead>
+    <tbody>
+      <tr><td>Krivka</td><td><code>cubic-bezier(0.16, 1, 0.3, 1)</code></td></tr>
+      <tr><td>Drobné stavy (hover)</td><td><code>180 ms</code></td></tr>
+      <tr><td>Bežné prechody</td><td><code>420 ms</code></td></tr>
+      <tr><td>Veľké vstupy</td><td><code>640 ms</code></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="maly slaby">
+    Podpisový efekt je <strong>prechod svetla po povrchu</strong> — to isté, čo vidíš
+    na hrane „S". V CSS je ako trieda <code class="mono">.povrch-svetlo</code>.
+    Používaj ho na hero panely, nie na bežné karty — inak sa zoderie.
+  </p>
+  <p class="maly slaby">
+    Systém rešpektuje <code class="mono">prefers-reduced-motion</code>. Ľuďom, ktorým
+    z animácií býva zle, sa pohyb vypne sám.
+  </p>
+</section>
+
+<!-- ================================================================== -->
+<section class="bb-sekcia obal">
+  <div class="bb-hlava">
+    <span class="bb-cislo">09</span>
+    <h2>Keď si na pochybách</h2>
+  </div>
+  <p class="lead">Tri otázky, ktoré rozhodnú skoro všetko:</p>
+  <ul class="zoznam ano">
+    <li><span class="znak">1</span><span><strong>Je to konkrétne?</strong> Ak sa veta dá povedať o hocijakej AI firme, nie je tvoja. Prepíš ju tak, aby v nej bolo číslo, úloha alebo profesia.</span></li>
+    <li><span class="znak">2</span><span><strong>Je tam ticho?</strong> Ak je plocha zaplnená, uber. Značka žije z priestoru okolo obsahu, nie z obsahu.</span></li>
+    <li><span class="znak">3</span><span><strong>Je tam teplo?</strong> Ak je všetko modré a čierne, chýba ti to, čím sa odlišuješ. Pridaj šampanské.</span></li>
+  </ul>
+</section>
+
+<footer class="pata obal">
+  <p style="margin:0">
+    SIMAI — značková identita. Farby sú namerané z master loga, kontrast overený
+    proti WCAG 2.1. Zdrojové súbory a tokeny sú v priečinku
+    <code class="mono">simai-brand/</code>.
+  </p>
+</footer>
+
+</body>
+</html>

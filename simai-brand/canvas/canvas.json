@@ -1,0 +1,33 @@
+{
+  "artboards": [
+    { "file": "Main.dc.html", "x": 0, "y": 0, "w": 1440, "h": 6250, "title": "Landing page — desktop", "is_interactive": true },
+    { "file": "Mobil.dc.html", "x": 1600, "y": 0, "w": 390, "h": 4400, "title": "Landing page — mobil", "is_interactive": true },
+    { "file": "SocialCitat.dc.html", "x": 0, "y": 6470, "w": 1080, "h": 1080, "title": "Social — citát 1080×1080" },
+    { "file": "SocialTip.dc.html", "x": 1240, "y": 6470, "w": 1080, "h": 1080, "title": "Social — tip 1080×1080" },
+    { "file": "SocialOznam.dc.html", "x": 2480, "y": 6470, "w": 1200, "h": 627, "title": "Social — oznam 1200×627" }
+  ],
+  "annotations": [
+    {
+      "id": "uvod",
+      "x": 0,
+      "y": -240,
+      "w": 620,
+      "text": "SIMAI — landing page a social šablóny\n\nVšetko stojí na palete nameranej z tvojho loga. Služby aj otázky sú klikacie — skús ich.\n\nHranaté zátvorky [takto] sú miesta, kam patria tvoje údaje. Nechala som ich prázdne zámerne — vymyslené ceny a referencie by ti pri prvom skutočnom klientovi uškodili."
+    },
+    {
+      "id": "pozn-mobil",
+      "x": 1600,
+      "y": -240,
+      "w": 390,
+      "text": "Mobil má vlastnú logiku — artboardy nezdieľajú stav, takže klik tu nehýbe desktopom."
+    },
+    {
+      "id": "pozn-social",
+      "x": 0,
+      "y": 6250,
+      "w": 620,
+      "text": "Social šablóny: text prepíš priamo v nich. Prvé dve sú na LinkedIn aj Instagram, tretia je na odkaz s náhľadom (LinkedIn/Facebook)."
+    }
+  ],
+  "launch": { "view": "canvas" }
+}

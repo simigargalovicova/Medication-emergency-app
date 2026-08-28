@@ -1,0 +1,75 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400&family=Instrument+Sans:wght@400;500;600&display=swap">
+  <style>
+    body { margin: 0; background: #050609; }
+    a { color: #6C81FF; } a:hover { color: #9CAFDA; }
+    * { box-sizing: border-box; }
+  </style>
+</helmet>
+
+<!-- LinkedIn / Instagram — štvorec 1080×1080. Citát alebo silná myšlienka. -->
+<div style="width: 1080px; height: 1080px; background: #050609; font-family: 'Instrument Sans', system-ui, sans-serif; color: #FEFEFE; padding: 88px; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; position: relative">
+
+  <!-- veľké S ako vodoznak, orezané okrajom -->
+  <svg viewBox="0 0 70 100" style="position: absolute; right: -90px; bottom: -60px; height: 720px; width: auto; opacity: 0.13">
+    <defs>
+      <linearGradient id="ctg" x1="0" y1="0" x2="0.35" y2="1">
+        <stop offset="0%" stop-color="#ECE3DE"/><stop offset="24%" stop-color="#AB9D95"/>
+        <stop offset="58%" stop-color="#7A8199"/><stop offset="100%" stop-color="#505FF8"/>
+      </linearGradient>
+    </defs>
+    <path d="M63 27C63 14 50 7 35 7C20 7 7 13 7 26C7 38 18 43 35 49C52 55 62 61 62 74C62 87 50 93 35 93C20 93 7 87 7 75" fill="none" stroke="url(#ctg)" stroke-width="12"/>
+  </svg>
+
+  <div style="position: relative; z-index: 1">
+    <div style="font-family: 'Jost', sans-serif; font-size: 20px; letter-spacing: 0.28em; text-transform: uppercase; color: #AB9D95">
+      Myšlienka týždňa
+    </div>
+  </div>
+
+  <div style="position: relative; z-index: 1; max-width: 780px">
+    <p style="font-family: 'Jost', sans-serif; font-weight: 200; font-size: 76px; line-height: 1.18; letter-spacing: 0.02em; color: #FEFEFE; margin: 0">
+      AI si občas vymýšľa. Naučím ťa spoznať kedy — a čo si vždy overiť.
+    </p>
+  </div>
+
+  <div style="position: relative; z-index: 1; display: flex; align-items: flex-end; justify-content: space-between; gap: 40px">
+    <div style="width: 120px; height: 2px; background: {{accent}}"></div>
+    <svg viewBox="0 0 315 100" style="height: 46px; width: auto" aria-label="SIMAI">
+      <defs>
+        <linearGradient id="ctl" x1="0" y1="0" x2="0.35" y2="1">
+          <stop offset="0%" stop-color="#ECE3DE"/><stop offset="24%" stop-color="#AB9D95"/>
+          <stop offset="58%" stop-color="#7A8199"/><stop offset="100%" stop-color="#505FF8"/>
+        </linearGradient>
+      </defs>
+      <path d="M63 27C63 14 50 7 35 7C20 7 7 13 7 26C7 38 18 43 35 49C52 55 62 61 62 74C62 87 50 93 35 93C20 93 7 87 7 75" fill="none" stroke="url(#ctl)" stroke-width="12"/>
+      <g transform="translate(104 30) scale(0.4)" fill="none" stroke-width="12">
+        <g stroke="#FEFEFE">
+          <path d="M63 27C63 14 50 7 35 7C20 7 7 13 7 26C7 38 18 43 35 49C52 55 62 61 62 74C62 87 50 93 35 93C20 93 7 87 7 75"/>
+          <path d="M140 6V94"/><path d="M221 94V6L257.5 78L294 6V94"/>
+        </g>
+        <g stroke="#505FF8"><path d="M373 94L409 6L445 94"/><path d="M521 6V94"/></g>
+      </g>
+    </svg>
+  </div>
+
+</div>
+</x-dc>
+
+<script data-dc-script data-props='{"accent":{"editor":"color","default":"#505FF8","options":["#505FF8","#6C81FF","#AB9D95","#5C5045"],"section":"Značka"},"$preview":{"width":1080,"height":1080}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { accent: this.props.accent ?? '#505FF8' };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 70 100" role="img" aria-label="SIMAI">
+  <title>SIMAI — monogram, jednofarebný</title>
+  <!--
+    Jednofarebná verzia. Dedí farbu z okolitého textu (`currentColor`),
+    takže funguje na svetlom aj tmavom podklade bez úpravy súboru.
+    Použi na razítko, výšivku, gravírovanie, fax a jednofarebnú tlač.
+  -->
+  <path d="M63 27C63 14 50 7 35 7C20 7 7 13 7 26C7 38 18 43 35 49C52 55 62 61 62 74C62 87 50 93 35 93C20 93 7 87 7 75"
+        fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="butt"/>
+</svg>

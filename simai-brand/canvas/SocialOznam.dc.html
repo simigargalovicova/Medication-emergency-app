@@ -1,0 +1,70 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400&family=Instrument+Sans:wght@400;500;600&display=swap">
+  <style>
+    body { margin: 0; background: #050609; }
+    a { color: #6C81FF; } a:hover { color: #9CAFDA; }
+    * { box-sizing: border-box; }
+  </style>
+</helmet>
+
+<!-- LinkedIn odkaz / oznámenie školenia — 1200×627 -->
+<div style="width: 1200px; height: 627px; background: #050609; font-family: 'Instrument Sans', system-ui, sans-serif; color: #FEFEFE; display: flex; overflow: hidden">
+
+  <div style="flex-grow: 1; padding: 64px; display: flex; flex-direction: column; justify-content: space-between">
+    <div style="display: flex; align-items: center; gap: 16px">
+      <div style="padding: 8px 18px; border-radius: 999px; border: 1px solid rgba(171,157,149,0.34); font-family: 'Jost', sans-serif; font-size: 15px; letter-spacing: 0.2em; text-transform: uppercase; color: #AB9D95">
+        Nový termín
+      </div>
+      <span style="font-size: 16px; color: #7C8AA8">[dátum] · [mesto alebo online]</span>
+    </div>
+
+    <div>
+      <h1 style="font-family: 'Jost', sans-serif; font-weight: 200; font-size: 62px; line-height: 1.1; letter-spacing: 0.03em; text-transform: uppercase; margin: 0 0 20px">
+        SIMAI Dielňa
+      </h1>
+      <p style="font-size: 22px; line-height: 1.5; color: #9CAFDA; margin: 0; max-width: 44ch">
+        Pol dňa s tvojím tímom na vašich vlastných úlohách. Každý odchádza
+        aspoň s jednou vecou, ktorá mu už funguje.
+      </p>
+    </div>
+
+    <div style="display: flex; align-items: center; gap: 20px">
+      <div style="padding: 14px 30px; border-radius: 999px; font-size: 16px; font-weight: 600; color: #FEFEFE; background: {{accent}}">
+        Prihlás tím
+      </div>
+      <span style="font-family: 'Jost', sans-serif; font-size: 18px; letter-spacing: 0.32em; text-transform: uppercase; color: #7C8AA8">simai.sk</span>
+    </div>
+  </div>
+
+  <div style="flex-grow: 0; width: 420px; background: #101218; border-left: 1px solid rgba(77,88,116,0.32); display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden">
+    <svg viewBox="0 0 70 100" style="height: 460px; width: auto">
+      <defs>
+        <linearGradient id="ozg" x1="0" y1="0" x2="0.35" y2="1">
+          <stop offset="0%" stop-color="#ECE3DE"/><stop offset="24%" stop-color="#AB9D95"/>
+          <stop offset="58%" stop-color="#7A8199"/><stop offset="100%" stop-color="#505FF8"/>
+        </linearGradient>
+      </defs>
+      <path d="M63 27C63 14 50 7 35 7C20 7 7 13 7 26C7 38 18 43 35 49C52 55 62 61 62 74C62 87 50 93 35 93C20 93 7 87 7 75" fill="none" stroke="url(#ozg)" stroke-width="12"/>
+    </svg>
+  </div>
+
+</div>
+</x-dc>
+
+<script data-dc-script data-props='{"accent":{"editor":"color","default":"#505FF8","options":["#505FF8","#6C81FF","#AB9D95","#5C5045"],"section":"Značka"},"$preview":{"width":1200,"height":627}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { accent: this.props.accent ?? '#505FF8' };
+  }
+}
+</script>
+</body>
+</html>

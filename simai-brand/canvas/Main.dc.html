@@ -1,0 +1,470 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400&family=Instrument+Sans:wght@400;500;600&display=swap">
+  <style>
+    body { margin: 0; background: #050609; }
+    a { color: #6C81FF; text-decoration: none; }
+    a:hover { color: #9CAFDA; }
+    * { box-sizing: border-box; }
+  </style>
+</helmet>
+
+<div style="width: 1440px; background: #050609; font-family: 'Instrument Sans', system-ui, sans-serif; color: #FEFEFE; overflow: hidden">
+
+  <!-- ============ NAV ============ -->
+  <div style="display: flex; align-items: center; justify-content: space-between; padding: 24px 80px; border-bottom: 1px solid rgba(77,88,116,0.32)">
+    <svg viewBox="0 0 315 100" style="height: 30px; width: auto" aria-label="SIMAI">
+      <defs>
+        <linearGradient id="navg" x1="0" y1="0" x2="0.35" y2="1">
+          <stop offset="0%" stop-color="#ECE3DE"/><stop offset="24%" stop-color="#AB9D95"/>
+          <stop offset="58%" stop-color="#7A8199"/><stop offset="100%" stop-color="#505FF8"/>
+        </linearGradient>
+      </defs>
+      <path d="M63 27C63 14 50 7 35 7C20 7 7 13 7 26C7 38 18 43 35 49C52 55 62 61 62 74C62 87 50 93 35 93C20 93 7 87 7 75" fill="none" stroke="url(#navg)" stroke-width="12"/>
+      <g transform="translate(104 30) scale(0.4)" fill="none" stroke-width="12">
+        <g stroke="#FEFEFE">
+          <path d="M63 27C63 14 50 7 35 7C20 7 7 13 7 26C7 38 18 43 35 49C52 55 62 61 62 74C62 87 50 93 35 93C20 93 7 87 7 75"/>
+          <path d="M140 6V94"/><path d="M221 94V6L257.5 78L294 6V94"/>
+        </g>
+        <g stroke="#505FF8"><path d="M373 94L409 6L445 94"/><path d="M521 6V94"/></g>
+      </g>
+    </svg>
+    <div style="display: flex; align-items: center; gap: 36px">
+      <span style="font-size: 15px; color: #9CAFDA">Prístup</span>
+      <span style="font-size: 15px; color: #9CAFDA">Služby</span>
+      <span style="font-size: 15px; color: #9CAFDA">O mne</span>
+      <span style="font-size: 15px; color: #9CAFDA">Otázky</span>
+      <div style="padding: 12px 26px; border-radius: 999px; font-size: 15px; font-weight: 600; color: #FEFEFE; background: {{accent}}">Nezáväzný Štart</div>
+    </div>
+  </div>
+
+  <!-- ============ HERO ============ -->
+  <div style="display: flex; align-items: center; gap: 80px; padding: 120px 80px 130px">
+    <div style="flex-grow: 1; max-width: 720px">
+      <div style="font-family: 'Jost', sans-serif; font-size: 12px; letter-spacing: 0.28em; text-transform: uppercase; color: #AB9D95; margin-bottom: 28px">
+        AI konzultácie a školenia
+      </div>
+      <h1 style="font-family: 'Jost', sans-serif; font-weight: 200; font-size: 76px; line-height: 1.05; letter-spacing: 0.04em; text-transform: uppercase; margin: 0 0 32px">
+        AI, ktorá<br>pracuje<br>pre teba
+      </h1>
+      <p style="font-size: 20px; line-height: 1.55; color: #9CAFDA; margin: 0 0 40px; max-width: 60ch">
+        Nepredám ti nástroj a neodídem. Ukážem ti, kde presne ti AI ušetrí hodiny —
+        a naučím ťa to tak, že ma o mesiac nepotrebuješ.
+      </p>
+      <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 28px">
+        <div style="padding: 16px 34px; border-radius: 999px; font-size: 15px; font-weight: 600; color: #FEFEFE; background: {{accent}}">
+          Rezervuj si Štart — 90 minút
+        </div>
+        <div style="padding: 16px 34px; border-radius: 999px; font-size: 15px; font-weight: 600; color: #FEFEFE; border: 1px solid rgba(156,175,218,0.42)">
+          Pozri služby
+        </div>
+      </div>
+      <p style="font-size: 14px; color: #7C8AA8; margin: 0">
+        Pre malé firmy a profesionálov. Po slovensky, na tvojich vlastných úlohách.
+      </p>
+    </div>
+
+    <div style="flex-grow: 0; display: flex; align-items: center; justify-content: center; width: 420px">
+      <svg viewBox="0 0 70 100" style="height: 400px; width: auto">
+        <defs>
+          <linearGradient id="herog" x1="0" y1="0" x2="0.35" y2="1">
+            <stop offset="0%" stop-color="#ECE3DE"/><stop offset="24%" stop-color="#AB9D95"/>
+            <stop offset="58%" stop-color="#7A8199"/><stop offset="100%" stop-color="#505FF8"/>
+          </linearGradient>
+        </defs>
+        <path d="M63 27C63 14 50 7 35 7C20 7 7 13 7 26C7 38 18 43 35 49C52 55 62 61 62 74C62 87 50 93 35 93C20 93 7 87 7 75" fill="none" stroke="url(#herog)" stroke-width="12"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- ============ PROBLÉM ============ -->
+  <div style="padding: 110px 80px; border-top: 1px solid rgba(77,88,116,0.32)">
+    <div style="font-family: 'Jost', sans-serif; font-size: 12px; letter-spacing: 0.28em; text-transform: uppercase; color: #AB9D95; margin-bottom: 24px">Problém</div>
+    <h2 style="font-family: 'Jost', sans-serif; font-weight: 300; font-size: 44px; line-height: 1.18; letter-spacing: 0.06em; margin: 0 0 24px; max-width: 22ch">
+      Nie je to o tom, že nevieš, čo je AI
+    </h2>
+    <p style="font-size: 19px; line-height: 1.6; color: #9CAFDA; margin: 0 0 56px; max-width: 68ch">
+      Vieš. Skúsil si to. Napísalo ti to čosi všeobecné, ty si to aj tak prepísal ručne —
+      a odvtedy to máš zaškatuľkované ako hračku. To je úplne rozumný záver
+      z toho, čo si videl. Len je predčasný.
+    </p>
+
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px">
+      <div style="background: #101218; border: 1px solid rgba(77,88,116,0.32); border-radius: 20px; padding: 36px">
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #7C8AA8; margin-bottom: 20px">01</div>
+        <h3 style="font-family: 'Jost', sans-serif; font-weight: 400; font-size: 22px; letter-spacing: 0.04em; margin: 0 0 14px">Skúsil si, nefungovalo</h3>
+        <p style="font-size: 16px; line-height: 1.6; color: #9CAFDA; margin: 0">
+          Problém nebol v tebe. Bez kontextu tvojej práce ti AI vráti presne to,
+          čo si videl: priemer, ktorý sa nedá použiť.
+        </p>
+      </div>
+      <div style="background: #101218; border: 1px solid rgba(77,88,116,0.32); border-radius: 20px; padding: 36px">
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #7C8AA8; margin-bottom: 20px">02</div>
+        <h3 style="font-family: 'Jost', sans-serif; font-weight: 400; font-size: 22px; letter-spacing: 0.04em; margin: 0 0 14px">Nemáš čas to skúmať</h3>
+        <p style="font-size: 16px; line-height: 1.6; color: #9CAFDA; margin: 0">
+          Kým sa prehryzieš cez tri hodiny návodov na YouTube, spravíš tú istú
+          robotu dvakrát ručne. A vieš to.
+        </p>
+      </div>
+      <div style="background: #101218; border: 1px solid rgba(171,157,149,0.34); border-radius: 20px; padding: 36px">
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #7C8AA8; margin-bottom: 20px">03</div>
+        <h3 style="font-family: 'Jost', sans-serif; font-weight: 400; font-size: 22px; letter-spacing: 0.04em; margin: 0 0 14px">Nevieš, čomu veriť</h3>
+        <p style="font-size: 16px; line-height: 1.6; color: #9CAFDA; margin: 0">
+          Polovica internetu sľubuje zázraky, druhá straší koncom sveta.
+          Ani jedno ti nepomôže rozhodnúť sa v pondelok ráno.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ PRÍSTUP ============ -->
+  <div style="padding: 110px 80px; border-top: 1px solid rgba(77,88,116,0.32)">
+    <div style="display: flex; gap: 80px; align-items: flex-start">
+      <div style="flex-grow: 1">
+        <div style="font-family: 'Jost', sans-serif; font-size: 12px; letter-spacing: 0.28em; text-transform: uppercase; color: #AB9D95; margin-bottom: 24px">Prístup</div>
+        <h2 style="font-family: 'Jost', sans-serif; font-weight: 200; font-size: 52px; line-height: 1.15; letter-spacing: 0.04em; margin: 0 0 28px; max-width: 14ch">
+          Človek a AI v jednom ťahu
+        </h2>
+        <p style="font-size: 18px; line-height: 1.65; color: #9CAFDA; margin: 0 0 20px; max-width: 52ch">
+          Neučím ťa písať prompty. Učím ťa rozhodnúť, čo AI dať a čo jej nedať nikdy —
+          lebo to druhé je to, čo ťa ochráni.
+        </p>
+        <p style="font-size: 16px; line-height: 1.65; color: #7C8AA8; margin: 0; max-width: 52ch">
+          Odchádzam vtedy, keď to vieš bezo mňa. To nie je strata klienta, to je zámer.
+        </p>
+      </div>
+
+      <div style="flex-grow: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; width: 640px">
+        <div style="background: #101218; border: 1px solid rgba(171,157,149,0.34); border-radius: 20px; padding: 32px">
+          <div style="font-family: 'Jost', sans-serif; font-size: 12px; letter-spacing: 0.28em; text-transform: uppercase; color: #AB9D95; margin-bottom: 18px">Ostáva tebe</div>
+          <p style="font-size: 16px; line-height: 1.7; color: #ECE3DE; margin: 0">
+            Úsudok. Kontext tvojich klientov. Rozhodnutie, čo je dosť dobré.
+            Zodpovednosť za to, čo odíde z firmy.
+          </p>
+        </div>
+        <div style="background: #101218; border: 1px solid rgba(108,129,255,0.34); border-radius: 20px; padding: 32px">
+          <div style="font-family: 'Jost', sans-serif; font-size: 12px; letter-spacing: 0.28em; text-transform: uppercase; color: #6C81FF; margin-bottom: 18px">Prenecháš AI</div>
+          <p style="font-size: 16px; line-height: 1.7; color: #9CAFDA; margin: 0">
+            Prvé verzie. Prepisovanie. Zhrnutia. Triedenie. Všetko, čo ťa
+            unavuje a nikto si to nevšimne, keď to spravíš dobre.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ SLUŽBY (interaktívne) ============ -->
+  <div style="padding: 110px 80px; border-top: 1px solid rgba(77,88,116,0.32)">
+    <div style="font-family: 'Jost', sans-serif; font-size: 12px; letter-spacing: 0.28em; text-transform: uppercase; color: #AB9D95; margin-bottom: 24px">Služby</div>
+    <h2 style="font-family: 'Jost', sans-serif; font-weight: 300; font-size: 44px; line-height: 1.18; letter-spacing: 0.06em; margin: 0 0 40px">
+      Päť spôsobov, ako začať
+    </h2>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 44px">
+      <sc-for list="{{sluzby}}" as="s" hint-placeholder-count="5">
+        <div onClick="{{s.pick}}" style="{{s.pillStyle}}">{{s.nazov}}</div>
+      </sc-for>
+    </div>
+
+    <div style="display: flex; gap: 48px; background: #101218; border: 1px solid rgba(108,129,255,0.34); border-radius: 28px; padding: 48px">
+      <div style="flex-grow: 1">
+        <div style="display: flex; align-items: baseline; gap: 16px; margin-bottom: 20px">
+          <h3 style="font-family: 'Jost', sans-serif; font-weight: 300; font-size: 38px; letter-spacing: 0.08em; margin: 0">
+            SIMAI <span style="color: #AB9D95">{{vybrana.nazov}}</span>
+          </h3>
+          <span style="font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #7C8AA8">{{vybrana.dlzka}}</span>
+        </div>
+        <p style="font-size: 19px; line-height: 1.6; color: #9CAFDA; margin: 0 0 28px; max-width: 58ch">{{vybrana.popis}}</p>
+        <div style="display: flex; flex-direction: column; gap: 14px">
+          <sc-for list="{{vybrana.body}}" as="b" hint-placeholder-count="3">
+            <div style="display: flex; gap: 14px; align-items: flex-start">
+              <svg viewBox="0 0 20 20" style="width: 20px; height: 20px; flex: none; margin-top: 2px">
+                <path d="M4 10.5L8 14.5L16 6" fill="none" stroke="#6C81FF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span style="font-size: 16px; line-height: 1.6; color: #ECE3DE">{{b.text}}</span>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+
+      <div style="flex-grow: 0; width: 320px; display: flex; flex-direction: column; gap: 20px; border-left: 1px solid rgba(77,88,116,0.32); padding-left: 48px">
+        <div>
+          <div style="font-family: 'Jost', sans-serif; font-size: 12px; letter-spacing: 0.28em; text-transform: uppercase; color: #AB9D95; margin-bottom: 10px">Pre koho</div>
+          <p style="font-size: 16px; line-height: 1.6; color: #9CAFDA; margin: 0">{{vybrana.pre}}</p>
+        </div>
+        <div>
+          <div style="font-family: 'Jost', sans-serif; font-size: 12px; letter-spacing: 0.28em; text-transform: uppercase; color: #AB9D95; margin-bottom: 10px">Cena</div>
+          <p style="font-size: 16px; line-height: 1.6; color: #7C8AA8; margin: 0">[doplniť cenu]</p>
+        </div>
+        <div style="padding: 16px 30px; border-radius: 999px; font-size: 15px; font-weight: 600; color: #FEFEFE; text-align: center; background: {{accent}}">
+          Mám záujem
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ O MNE ============ -->
+  <div style="padding: 110px 80px; border-top: 1px solid rgba(77,88,116,0.32)">
+    <div style="display: flex; gap: 80px; align-items: flex-start">
+      <div style="flex-grow: 0; width: 420px; height: 480px; border-radius: 20px; border: 1px solid rgba(171,157,149,0.34); background: #101218; display: flex; align-items: center; justify-content: center">
+        <span style="font-size: 15px; color: #7C8AA8; text-align: center; padding: 0 40px; line-height: 1.6">
+          [doplniť fotku]<br><br>
+          Tmavo, jeden zdroj svetla zboku.<br>Ty pri práci alebo pri školení —<br>nie portrét v štúdiu.
+        </span>
+      </div>
+      <div style="flex-grow: 1">
+        <div style="font-family: 'Jost', sans-serif; font-size: 12px; letter-spacing: 0.28em; text-transform: uppercase; color: #AB9D95; margin-bottom: 24px">Kto za tým stojí</div>
+        <h2 style="font-family: 'Jost', sans-serif; font-weight: 200; font-size: 52px; letter-spacing: 0.06em; margin: 0 0 28px">Simi</h2>
+        <p style="font-size: 18px; line-height: 1.7; color: #9CAFDA; margin: 0 0 24px; max-width: 56ch">
+          [doplniť — dve až tri vety vlastnými slovami: čo si robila predtým, ako si sa
+          dostala k AI a prečo ťa baví to učiť iných. Toto je najčítanejší odsek
+          na celej stránke. Nepíš ho ako životopis, píš ho ako keby si to hovorila
+          niekomu pri káve.]
+        </p>
+        <p style="font-size: 16px; line-height: 1.7; color: #7C8AA8; margin: 0 0 36px; max-width: 56ch">
+          Nie som programátorka a to je zámer — hovorím rečou ľudí, ktorí AI
+          používajú, nie tých, ktorí ju stavajú.
+        </p>
+        <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; max-width: 620px">
+          <div style="border-top: 1px solid rgba(171,157,149,0.34); padding-top: 18px">
+            <div style="font-family: 'Jost', sans-serif; font-weight: 200; font-size: 34px; color: #ECE3DE; letter-spacing: 0.04em">[00]</div>
+            <div style="font-size: 14px; color: #7C8AA8; margin-top: 6px">odškolených ľudí</div>
+          </div>
+          <div style="border-top: 1px solid rgba(171,157,149,0.34); padding-top: 18px">
+            <div style="font-family: 'Jost', sans-serif; font-weight: 200; font-size: 34px; color: #ECE3DE; letter-spacing: 0.04em">[00]</div>
+            <div style="font-size: 14px; color: #7C8AA8; margin-top: 6px">firiem</div>
+          </div>
+          <div style="border-top: 1px solid rgba(171,157,149,0.34); padding-top: 18px">
+            <div style="font-family: 'Jost', sans-serif; font-weight: 200; font-size: 34px; color: #ECE3DE; letter-spacing: 0.04em">[00]</div>
+            <div style="font-size: 14px; color: #7C8AA8; margin-top: 6px">rokov v praxi</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ DÔKAZ ============ -->
+  <div style="padding: 110px 80px; border-top: 1px solid rgba(77,88,116,0.32)">
+    <div style="font-family: 'Jost', sans-serif; font-size: 12px; letter-spacing: 0.28em; text-transform: uppercase; color: #AB9D95; margin-bottom: 24px">Dôkaz</div>
+    <h2 style="font-family: 'Jost', sans-serif; font-weight: 300; font-size: 44px; letter-spacing: 0.06em; margin: 0 0 16px">Čo sa reálne zmenilo</h2>
+    <p style="font-size: 16px; color: #7C8AA8; margin: 0 0 44px; max-width: 68ch">
+      Najsilnejší dôkaz je konkrétne číslo od konkrétneho človeka. Pýtaj si povolenie
+      ukázať výsledok hneď na začiatku spolupráce, nie až potom.
+    </p>
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px">
+      <div style="background: #101218; border: 1px solid rgba(77,88,116,0.32); border-radius: 20px; padding: 36px; display: flex; flex-direction: column; gap: 24px">
+        <p style="font-size: 17px; line-height: 1.65; color: #ECE3DE; margin: 0">
+          „[doplniť citát — ideálne s číslom. Napr. Ponuky mi trvali hodinu, teraz desať minút.]"
+        </p>
+        <div style="display: flex; flex-direction: column; gap: 4px; margin-top: auto">
+          <span style="font-size: 15px; color: #FEFEFE; font-weight: 500">[meno]</span>
+          <span style="font-size: 14px; color: #7C8AA8">[firma, pozícia]</span>
+        </div>
+      </div>
+      <div style="background: #101218; border: 1px solid rgba(77,88,116,0.32); border-radius: 20px; padding: 36px; display: flex; flex-direction: column; gap: 24px">
+        <p style="font-size: 17px; line-height: 1.65; color: #ECE3DE; margin: 0">„[doplniť citát]"</p>
+        <div style="display: flex; flex-direction: column; gap: 4px; margin-top: auto">
+          <span style="font-size: 15px; color: #FEFEFE; font-weight: 500">[meno]</span>
+          <span style="font-size: 14px; color: #7C8AA8">[firma, pozícia]</span>
+        </div>
+      </div>
+      <div style="background: #101218; border: 1px solid rgba(77,88,116,0.32); border-radius: 20px; padding: 36px; display: flex; flex-direction: column; gap: 24px">
+        <p style="font-size: 17px; line-height: 1.65; color: #ECE3DE; margin: 0">„[doplniť citát]"</p>
+        <div style="display: flex; flex-direction: column; gap: 4px; margin-top: auto">
+          <span style="font-size: 15px; color: #FEFEFE; font-weight: 500">[meno]</span>
+          <span style="font-size: 14px; color: #7C8AA8">[firma, pozícia]</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ FAQ (interaktívne) ============ -->
+  <div style="padding: 110px 80px; border-top: 1px solid rgba(77,88,116,0.32)">
+    <div style="font-family: 'Jost', sans-serif; font-size: 12px; letter-spacing: 0.28em; text-transform: uppercase; color: #AB9D95; margin-bottom: 24px">Otázky</div>
+    <h2 style="font-family: 'Jost', sans-serif; font-weight: 300; font-size: 44px; letter-spacing: 0.06em; margin: 0 0 44px">Čo sa pýtajú najčastejšie</h2>
+
+    <div style="display: flex; flex-direction: column; gap: 0; max-width: 900px">
+      <sc-for list="{{otazky}}" as="q" hint-placeholder-count="6">
+        <div style="border-bottom: 1px solid rgba(77,88,116,0.32)">
+          <div onClick="{{q.toggle}}" style="display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 26px 0; cursor: pointer">
+            <span style="font-size: 19px; line-height: 1.4; color: #FEFEFE">{{q.otazka}}</span>
+            <span style="font-family: 'Jost', sans-serif; font-size: 26px; font-weight: 200; flex: none; color: #6C81FF">{{q.znak}}</span>
+          </div>
+          <sc-if value="{{q.open}}" hint-placeholder-val="{{true}}">
+            <p style="font-size: 17px; line-height: 1.7; color: #9CAFDA; margin: 0 0 28px; max-width: 68ch">{{q.odpoved}}</p>
+          </sc-if>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+
+  <!-- ============ KONTAKT ============ -->
+  <div style="padding: 130px 80px; border-top: 1px solid rgba(77,88,116,0.32); display: flex; flex-direction: column; align-items: center; text-align: center">
+    <h2 style="font-family: 'Jost', sans-serif; font-weight: 200; font-size: 58px; letter-spacing: 0.06em; text-transform: uppercase; margin: 0 0 28px">
+      Začnime Štartom
+    </h2>
+    <p style="font-size: 19px; line-height: 1.6; color: #9CAFDA; margin: 0 0 40px; max-width: 60ch">
+      90 minút, nezáväzne. Prejdeme tvoj bežný týždeň a nájdeme tri miesta, kde ti
+      AI ušetrí najviac času. Odídeš so zoznamom — aj keby sme ďalej nespolupracovali.
+    </p>
+    <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 28px">
+      <div style="padding: 18px 40px; border-radius: 999px; font-size: 16px; font-weight: 600; color: #FEFEFE; background: {{accent}}">
+        Napíš mi
+      </div>
+      <div style="padding: 18px 40px; border-radius: 999px; font-size: 16px; font-weight: 600; color: #FEFEFE; border: 1px solid rgba(156,175,218,0.42)">
+        [doplniť e-mail]
+      </div>
+    </div>
+    <p style="font-size: 14px; color: #7C8AA8; margin: 0">Ozvem sa do 24 hodín. Ak nie, pokojne mi to pripomeň.</p>
+  </div>
+
+  <!-- ============ PÄTIČKA ============ -->
+  <div style="padding: 40px 80px; border-top: 1px solid rgba(77,88,116,0.32); display: flex; align-items: center; justify-content: space-between">
+    <span style="font-size: 14px; color: #7C8AA8">© 2026 SIMAI · [IČO] · [adresa]</span>
+    <div style="display: flex; gap: 28px">
+      <span style="font-size: 14px; color: #7C8AA8">LinkedIn</span>
+      <span style="font-size: 14px; color: #7C8AA8">[e-mail]</span>
+      <span style="font-size: 14px; color: #7C8AA8">Ochrana údajov</span>
+    </div>
+  </div>
+
+</div>
+</x-dc>
+
+<script data-dc-script data-props='{"accent":{"editor":"color","default":"#505FF8","options":["#505FF8","#6C81FF","#AB9D95","#5C5045"],"section":"Značka"},"$preview":{"width":1440,"height":6250}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { vybrana: 'start', otvorena: 0 };
+  }
+
+  renderVals() {
+    const accent = this.props.accent ?? '#505FF8';
+
+    const SLUZBY = [
+      {
+        id: 'start', nazov: 'Štart', dlzka: '90 minút',
+        pre: 'Kohokoľvek, kto ešte nevie, či mu to dáva zmysel.',
+        popis: 'Sadneme si nad tvoj bežný týždeň a nájdeme tri miesta, kde ti AI ušetrí najviac času. Bez prezentácie a bez teórie — rovno v tom, čo reálne robíš.',
+        body: [
+          { text: 'Odchádzaš s konkrétnym zoznamom, nie s ponukou' },
+          { text: 'Povieme si aj to, čo sa u teba nasadiť neoplatí' },
+          { text: 'Nezáväzné — ak sa nič nenájde, poviem ti to rovno' }
+        ]
+      },
+      {
+        id: 'dielna', nazov: 'Dielňa', dlzka: 'pol dňa až deň',
+        pre: 'Tímy od troch do pätnástich ľudí.',
+        popis: 'Praktický workshop, kde sa pracuje na vlastných úlohách tvojho tímu — nie na cvičných príkladoch. Každý odchádza aspoň s jednou vecou, ktorá mu už funguje.',
+        body: [
+          { text: 'Materiály a postupy si tím necháva' },
+          { text: 'Riešime aj to, čo s citlivými údajmi smiete a čo nie' },
+          { text: 'Dá sa spraviť u vás aj online' }
+        ]
+      },
+      {
+        id: 'kurz', nazov: 'Kurz', dlzka: 'niekoľko týždňov',
+        pre: 'Jednotlivcov, ktorí to chcú vedieť poriadne.',
+        popis: 'Viactýždňový program po kúskoch, s úlohami medzi stretnutiami. Pre tých, čo nechcú raz vidieť ukážku, ale zmeniť spôsob, akým pracujú.',
+        body: [
+          { text: 'Úlohy z tvojej vlastnej práce, nie modelové' },
+          { text: 'Priebežná spätná väzba medzi stretnutiami' },
+          { text: 'Tempo, ktoré sa dá zvládnuť popri práci' }
+        ]
+      },
+      {
+        id: 'sprint', nazov: 'Sprint', dlzka: '2 až 4 týždne',
+        pre: 'Firmy, ktoré už vedia, čo chcú nasadiť.',
+        popis: 'Jeden konkrétny proces od začiatku do konca — navrhnutý, otestovaný a odovzdaný v prevádzke. Nie prezentácia o možnostiach, ale funkčná vec.',
+        body: [
+          { text: 'Na konci to beží, nie je to koncept' },
+          { text: 'Zaškolím ľudí, ktorí to budú používať' },
+          { text: 'Dostaneš návod, aby ste to vedeli zmeniť aj bezo mňa' }
+        ]
+      },
+      {
+        id: 'sprievod', nazov: 'Sprievod', dlzka: 'mesačne',
+        pre: 'Tých, čo už začali a nechcú zostať sami.',
+        popis: 'Priebežná podpora — otázky riešime, ako prídu, raz mesačne sa stretneme nad tým, čo sa podarilo a čo drhne.',
+        body: [
+          { text: 'Odpoveď na otázky priebežne, nie raz za štvrťrok' },
+          { text: 'Mesačné sedenie nad tým, čo sa reálne zmenilo' },
+          { text: 'Vypovedateľné kedykoľvek, bez viazanosti' }
+        ]
+      }
+    ];
+
+    const sluzby = SLUZBY.map((s) => {
+      const aktivna = s.id === this.state.vybrana;
+      const pillStyle = [
+        'padding: 14px 28px',
+        'border-radius: 999px',
+        'font-size: 16px',
+        'font-weight: 500',
+        'cursor: pointer',
+        'font-family: Jost, sans-serif',
+        'letter-spacing: 0.06em',
+        aktivna ? 'background: ' + accent : 'background: transparent',
+        aktivna ? 'color: #FEFEFE' : 'color: #9CAFDA',
+        aktivna ? 'border: 1px solid ' + accent : 'border: 1px solid rgba(77,88,116,0.32)'
+      ].join('; ');
+      return {
+        nazov: s.nazov,
+        pillStyle: pillStyle,
+        pick: () => this.setState({ vybrana: s.id })
+      };
+    });
+
+    const vybrana = SLUZBY.find((s) => s.id === this.state.vybrana) || SLUZBY[0];
+
+    const OTAZKY = [
+      {
+        otazka: 'Musím vedieť programovať?',
+        odpoved: 'Nie. Ani raz sa nedotkneme kódu. Všetko, čo preberáme, sa ovláda písaním v bežnej slovenčine — presne preto to má zmysel učiť.'
+      },
+      {
+        otazka: 'Ktoré nástroje učíš?',
+        odpoved: 'Tie, ktoré ti reálne pomôžu v tvojej práci — nie tie, ktoré sú práve populárne. Väčšine ľudí stačia dva a poriadne. Vyberáme ich až po Štarte, keď viem, čo robíš.'
+      },
+      {
+        otazka: 'Je to bezpečné, keď pracujem s citlivými údajmi?',
+        odpoved: 'Toto je prvá vec, ktorú preberáme, nie posledná. Naučíš sa, čo do AI nesmie ísť nikdy, ktoré nástroje sa na citlivé veci dajú použiť a ako to nastaviť, aby si sa nedostal do problému.'
+      },
+      {
+        otazka: 'Čo ak to po školení nebudem vedieť použiť?',
+        odpoved: 'Preto sa pracuje na tvojich vlastných úlohách a nie na cvičných. Odchádzaš s niečím, čo už funguje — nie s poznámkami, ktoré si o mesiac neprečítaš.'
+      },
+      {
+        otazka: 'Robíš to aj online?',
+        odpoved: 'Áno, Štart aj Kurz bežne online. Dielňu odporúčam naživo, ak sa dá — v skupine sa toho viac vyrieši, keď si ľudia vidia na obrazovky.'
+      },
+      {
+        otazka: 'Koľko to stojí?',
+        odpoved: '[doplniť ceny. Odporúčam uviesť aspoň cenu Štartu — stránka bez ceny odrádza viac ľudí, než odradí samotná cena.]'
+      }
+    ];
+
+    const otazky = OTAZKY.map((q, i) => {
+      const open = this.state.otvorena === i;
+      return {
+        otazka: q.otazka,
+        odpoved: q.odpoved,
+        open: open,
+        znak: open ? '−' : '+',
+        toggle: () => this.setState({ otvorena: open ? -1 : i })
+      };
+    });
+
+    return { accent, sluzby, vybrana, otazky };
+  }
+}
+</script>
+</body>
+</html>

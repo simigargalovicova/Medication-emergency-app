@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="SIMAI">
+  <title>SIMAI</title>
+  <!--
+    Favicon — monogram v obsidiánovom štvorci. Pozadie je súčasťou značky:
+    S je navrhnuté na takmer čierne plátno a na svetlej lište prehliadača
+    by samo o sebe stratilo kontrast.
+    Ťah je zosilnený (14 namiesto 12) a S vyplní väčšinu plochy —
+    pri 16 px sa veľkorysé okraje stratia a značka prestane byť čitateľná.
+  -->
+  <defs>
+    <linearGradient id="simai-fav-grad" x1="0" y1="0" x2="0.35" y2="1">
+      <stop offset="0%"   stop-color="#ECE3DE"/>
+      <stop offset="26%"  stop-color="#AB9D95"/>
+      <stop offset="60%"  stop-color="#8894B4"/>
+      <stop offset="100%" stop-color="#6C81FF"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="#050609"/>
+  <g transform="translate(16.6 10) scale(0.44)">
+    <path d="M63 27C63 14 50 7 35 7C20 7 7 13 7 26C7 38 18 43 35 49C52 55 62 61 62 74C62 87 50 93 35 93C20 93 7 87 7 75"
+          fill="none" stroke="url(#simai-fav-grad)" stroke-width="14" stroke-linecap="butt"/>
+  </g>
+</svg>

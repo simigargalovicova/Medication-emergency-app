@@ -1,0 +1,278 @@
+/* ==========================================================================
+   SIMAI — komponenty značky
+   --------------------------------------------------------------------------
+   Stavia výhradne na premenných z tokens.css. Nikdy sem nepíš hex hodnotu —
+   ak nejakú potrebuješ, patrí do tokens.css.
+
+   Poradie:  <link href="tokens.css"> potom <link href="brand.css">
+   ========================================================================== */
+
+/* ---- Základ -------------------------------------------------------------- */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-text);
+  font-size: var(--size-text);
+  line-height: var(--lh-text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden; /* poistka — obsah sa nikdy nemá rozťahovať do strán */
+}
+
+img, svg, video { max-width: 100%; height: auto; display: block; }
+
+/* Fokus — jeden vzor pre celú značku.
+   Odsadenie NIE JE kozmetika: posúva prstenec mimo prvku, aby kontrastoval
+   voči pozadiu stránky (9.22:1), nie voči výplni tlačidla (2.21:1). */
+:where(a, button, input, textarea, select, summary, [tabindex]):focus-visible {
+  outline: var(--fokus-sirka) solid var(--fokus);
+  outline-offset: var(--fokus-odsadenie);
+  border-radius: var(--radius-s);
+}
+
+::selection { background: var(--simai-signal); color: var(--simai-biela); }
+
+/* ---- Typografia ---------------------------------------------------------- */
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 300;
+  line-height: var(--lh-nadpis);
+  margin: 0 0 var(--p-4);
+  text-wrap: balance;
+}
+
+h1 { font-size: var(--size-h1); letter-spacing: var(--tracking-display); }
+h2 { font-size: var(--size-h2); letter-spacing: 0.1em; }
+h3 { font-size: var(--size-h3); letter-spacing: 0.06em; }
+
+p { margin: 0 0 var(--p-4); max-width: var(--sirka-text); }
+
+a { color: var(--akcent-text); text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+a:hover { color: var(--akcent-hover); }
+
+/* Nadradený nadpis nad sekciou. Prestrkanie echuje wordmark. */
+.eyebrow {
+  font-family: var(--font-display);
+  font-size: var(--size-eyebrow);
+  font-weight: 400;
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--text-teply);
+  margin: 0 0 var(--p-4);
+  display: block;
+}
+
+.lead {
+  font-size: var(--size-lead);
+  color: var(--text-tlmeny);
+  line-height: 1.55;
+}
+
+.maly    { font-size: var(--size-maly); }
+.tlmeny  { color: var(--text-tlmeny); }
+.slaby   { color: var(--text-slaby); }
+.teply   { color: var(--text-teply); }
+.mono    { font-family: var(--font-mono); font-size: 0.875em; }
+
+/* Display text — hero a veľké čísla. Verzálky, tenký rez, široké prestrkanie. */
+.display {
+  font-family: var(--font-display);
+  font-weight: 200;
+  font-size: var(--size-hero);
+  line-height: var(--lh-tesny);
+  letter-spacing: var(--tracking-display);
+  text-transform: uppercase;
+  margin: 0;
+}
+
+/* Text vysádzaný gradientom „dva materiály“. Striedmo — jeden na obrazovku.
+   Fallback: bez podpory background-clip ostane obyčajná biela. */
+.dva-materialy {
+  background: var(--dva-materialy);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+@supports not ((-webkit-background-clip: text) or (background-clip: text)) {
+  .dva-materialy { color: var(--text); background: none; }
+}
+
+/* ---- Rozloženie ---------------------------------------------------------- */
+
+.obal {
+  width: 100%;
+  max-width: var(--sirka-obsah);
+  margin-inline: auto;
+  padding-inline: var(--p-5);
+}
+
+.sekcia { padding-block: var(--p-9); }
+.sekcia-tesna { padding-block: var(--p-7); }
+
+.mriezka {
+  display: grid;
+  gap: var(--p-5);
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+}
+
+.stack { display: flex; flex-direction: column; gap: var(--p-4); }
+.rada  { display: flex; flex-wrap: wrap; gap: var(--p-3); align-items: center; }
+
+/* Vlásočnicová linka — dekoratívna, nikdy nenesie informáciu. */
+.linka { height: 1px; background: var(--okraj); border: 0; margin-block: var(--p-6); }
+
+/* ---- Karta --------------------------------------------------------------- */
+
+.karta {
+  background: var(--bg-povrch);
+  border: 1px solid var(--okraj);
+  border-radius: var(--radius-l);
+  padding: var(--p-5);
+  transition: background var(--cas-zakl) var(--ease),
+              border-color var(--cas-zakl) var(--ease),
+              transform var(--cas-zakl) var(--ease);
+}
+
+.karta:hover {
+  background: var(--bg-povrch-hover);
+  border-color: var(--okraj-vyrazny);
+}
+
+/* Karta s teplým akcentom — pre „ľudské“ témy (o mne, prístup, hodnoty). */
+.karta-teply { border-color: var(--okraj-teply); }
+
+/* ---- Tlačidlá ------------------------------------------------------------ */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--p-2);
+  padding: 0.875rem 1.75rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-family: var(--font-text);
+  font-size: var(--size-maly);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background var(--cas-rychly) var(--ease-mäkky),
+              border-color var(--cas-rychly) var(--ease-mäkky),
+              transform var(--cas-rychly) var(--ease-mäkky);
+}
+
+.btn:active { transform: translateY(1px); }
+
+/* Primárne — Signál ako VÝPLŇ (biela na ňom dá 4.80:1). */
+.btn-primar {
+  background: var(--akcent);
+  color: var(--simai-biela);
+}
+.btn-primar:hover { background: var(--akcent-hover); color: var(--simai-biela); }
+
+/* Sekundárne — obrys. Text je Ľad, nie Signál, aby držal kontrast. */
+.btn-sekundar {
+  background: transparent;
+  color: var(--text);
+  border-color: var(--okraj-vyrazny);
+}
+.btn-sekundar:hover { background: var(--bg-povrch); color: var(--text); }
+
+/* Textové — bez plochy. */
+.btn-text {
+  background: transparent;
+  color: var(--akcent-text);
+  padding-inline: 0;
+}
+.btn-text:hover { color: var(--akcent-hover); }
+
+/* ---- Štítok -------------------------------------------------------------- */
+
+.stitok {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--p-2);
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid var(--okraj);
+  background: var(--bg-povrch);
+  font-size: var(--size-eyebrow);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-tlmeny);
+}
+
+.stitok-teply { border-color: var(--okraj-teply); color: var(--text-teply); }
+
+/* ---- Povrch s prechodom svetla ------------------------------------------
+   Echo odlesku na hrane S. Používaj na hero panely a obaly loga —
+   nie na bežné karty, inak sa efekt zoderie. */
+
+.povrch-svetlo {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.povrch-svetlo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--hrana);
+  transform: translateX(-100%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.povrch-svetlo:hover::after {
+  transform: translateX(100%);
+  transition: transform var(--cas-pomaly) var(--ease);
+}
+
+/* ---- Logo ---------------------------------------------------------------- */
+
+/* Ochranná zóna: rovná sa výške „S“ vo wordmarku, na všetkých štyroch stranách.
+   Vždy použi tento obal, nie odsadenie od oka. */
+.logo-zona { display: inline-block; padding: 0.62em; }
+
+.logo-lockup { display: block; height: auto; }
+
+/* ---- Prístupnosť --------------------------------------------------------- */
+
+.skryte-vizualne {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Rešpektuj systémové nastavenie — pohyb značky je pomalý, ale stále pohyb. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .povrch-svetlo::after { display: none; }
+}
+
+/* ---- Tlač ---------------------------------------------------------------- */
+
+@media print {
+  body { background: #fff; color: #000; }
+  .karta { border-color: #ccc; break-inside: avoid; }
+  .btn { display: none; }
+}

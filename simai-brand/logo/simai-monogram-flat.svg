@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 70 100" role="img" aria-label="SIMAI">
+  <title>SIMAI — monogram</title>
+  <!--
+    Plochá vektorová derivácia 3D značky, pre malé veľkosti a všade, kde
+    render nefunguje (favicon, razítko, výšivka, jednofarebná tlač).
+    Nesie tú istú myšlienku: jeden neprerušený ťah, ktorý hore prechádza
+    z teplého kameňa (človek) dole do skla a Signálu (AI).
+  -->
+  <defs>
+    <linearGradient id="simai-mono-grad" x1="0" y1="0" x2="0.35" y2="1">
+      <stop offset="0%"   stop-color="#ECE3DE"/>
+      <stop offset="24%"  stop-color="#AB9D95"/>
+      <stop offset="58%"  stop-color="#7A8199"/>
+      <stop offset="100%" stop-color="#505FF8"/>
+    </linearGradient>
+  </defs>
+  <path d="M63 27C63 14 50 7 35 7C20 7 7 13 7 26C7 38 18 43 35 49C52 55 62 61 62 74C62 87 50 93 35 93C20 93 7 87 7 75"
+        fill="none" stroke="url(#simai-mono-grad)" stroke-width="12" stroke-linecap="butt"/>
+</svg>

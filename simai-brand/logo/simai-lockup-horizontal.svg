@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 315 100" role="img" aria-label="SIMAI">
+  <title>SIMAI</title>
+  <!--
+    Horizontálny lockup — základný variant pre hlavičku webu, e-mailový
+    podpis a všade, kde je viac šírky než výšky.
+    Pomer monogram : wordmark a medzera medzi nimi sú fixné. Neposúvaj ich.
+    Minimálna šírka: 120 px digitálne / 30 mm v tlači.
+  -->
+  <defs>
+    <linearGradient id="simai-h-grad" x1="0" y1="0" x2="0.35" y2="1">
+      <stop offset="0%"   stop-color="#ECE3DE"/>
+      <stop offset="24%"  stop-color="#AB9D95"/>
+      <stop offset="58%"  stop-color="#7A8199"/>
+      <stop offset="100%" stop-color="#505FF8"/>
+    </linearGradient>
+  </defs>
+
+  <!-- monogram -->
+  <path d="M63 27C63 14 50 7 35 7C20 7 7 13 7 26C7 38 18 43 35 49C52 55 62 61 62 74C62 87 50 93 35 93C20 93 7 87 7 75"
+        fill="none" stroke="url(#simai-h-grad)" stroke-width="12" stroke-linecap="butt"/>
+
+  <!-- wordmark, zmenšený na 40 % a zvislo vycentrovaný -->
+  <g transform="translate(104 30) scale(0.4)" fill="none" stroke-width="12"
+     stroke-linecap="butt" stroke-linejoin="miter">
+    <g stroke="#FEFEFE">
+      <path d="M63 27C63 14 50 7 35 7C20 7 7 13 7 26C7 38 18 43 35 49C52 55 62 61 62 74C62 87 50 93 35 93C20 93 7 87 7 75"/>
+      <path d="M140 6V94"/>
+      <path d="M221 94V6L257.5 78L294 6V94"/>
+    </g>
+    <g stroke="#505FF8">
+      <path d="M373 94L409 6L445 94"/>
+      <path d="M521 6V94"/>
+    </g>
+  </g>
+</svg>

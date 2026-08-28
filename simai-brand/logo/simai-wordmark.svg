@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 528 100" role="img" aria-label="SIMAI">
+  <title>SIMAI</title>
+  <!--
+    Monolineárna rekonštrukcia wordmarku, obkreslená z master renderu.
+    Bez závislosti na fonte — všetko sú ťahy, takže sa vykreslí všade rovnako.
+    Detail, ktorý treba zachovať: písmeno A NEMÁ priečku.
+    Farebné delenie: SIM biele, AI v Signále — presne ako v origináli.
+  -->
+  <g fill="none" stroke-width="12" stroke-linecap="butt" stroke-linejoin="miter">
+    <!-- S I M -->
+    <g stroke="#FEFEFE">
+      <path d="M63 27C63 14 50 7 35 7C20 7 7 13 7 26C7 38 18 43 35 49C52 55 62 61 62 74C62 87 50 93 35 93C20 93 7 87 7 75"/>
+      <path d="M140 6V94"/>
+      <path d="M221 94V6L257.5 78L294 6V94"/>
+    </g>
+    <!-- A I -->
+    <g stroke="#505FF8">
+      <path d="M373 94L409 6L445 94"/>
+      <path d="M521 6V94"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,187 @@
+/* ==========================================================================
+   SIMAI — Design tokens
+   --------------------------------------------------------------------------
+   Jediný zdroj pravdy pre farby, typografiu, rytmus a pohyb značky.
+   Farby nie sú vymyslené — sú namerané priamo z master loga
+   (medián telesných tónov, nie odlesky).
+
+   Použitie:  <link rel="stylesheet" href="../brand/tokens.css">
+   ========================================================================== */
+
+:root {
+  /* ---- Jadro palety -------------------------------------------------------
+     Každá farba má pôvod v logu. Neprifarbuj, nepridávaj odtiene od oka —
+     ak potrebuješ nový tón, odvoď ho z niektorého z týchto. */
+
+  --simai-obsidian:      #050609; /* pozadie master loga — základné plátno */
+  --simai-uhol:          #101218; /* povrch: karty, panely, vyvýšené plochy */
+  --simai-uhol-svetly:   #181B23; /* povrch o stupeň vyššie, hover na kartách */
+
+  --simai-sklo:          #4D5874; /* telo sklenenej časti S — okraje, tlmené */
+  --simai-lad:           #9CAFDA; /* odlesk skla — sekundárny text na tmavom */
+
+  --simai-sampanske:     #AB9D95; /* telo bronzového ramena S — teplý akcent */
+  --simai-piesok:        #ECE3DE; /* odlesk bronzu — teplá svetlá / light mode */
+  --simai-bronz:         #5C5045; /* tieň bronzového ramena — hlboká teplá */
+
+  --simai-signal:        #505FF8; /* „AI" vo wordmarku — primárny akcent, CTA */
+  --simai-signal-jasny:  #6C81FF; /* vrchol „AI" — hover, žiara, malý akcent */
+
+  --simai-biela:         #FEFEFE; /* „SIM" vo wordmarku — primárny text */
+
+  /* ---- Sémantické role ----------------------------------------------------
+     V komponentoch používaj TIETO, nie jadro vyššie. Keď sa raz zmení
+     paleta, meníš ju na jednom mieste. */
+
+  --bg:              var(--simai-obsidian);
+  --bg-povrch:       var(--simai-uhol);
+  --bg-povrch-hover: var(--simai-uhol-svetly);
+
+  --text:            var(--simai-biela);
+  --text-tlmeny:     var(--simai-lad);
+  --text-slaby:      #7C8AA8;      /* Ľad stmavený — popisky, metadáta */
+  --text-teply:      var(--simai-sampanske);
+
+  --akcent:          var(--simai-signal);
+  --akcent-hover:    var(--simai-signal-jasny);
+  --akcent-text:     var(--simai-signal-jasny); /* akcent v malom texte — viď nižšie */
+
+  /* Okraje sú DEKORATÍVNE vlásočnice (kompozitne 1.2–2.4:1). Nesmú byť
+     jediným nositeľom informácie ani jediným označením stavu prvku —
+     na to je --fokus nižšie. */
+  --okraj:           rgba(77, 88, 116, 0.32);   /* Sklo @ 32 % */
+  --okraj-vyrazny:   rgba(156, 175, 218, 0.42); /* Ľad @ 42 % */
+  --okraj-teply:     rgba(171, 157, 149, 0.34); /* Šampanské @ 34 % */
+
+  /* Fokusový prstenec — jediný okrajový token, ktorý MUSÍ držať kontrast.
+     Ľad na Obsidiáne = 9.22:1, hlboko nad limitom 3:1. Nikdy ho nenahrádzaj
+     Signálom (4.18:1) ani Sklom (2.86:1). */
+  --fokus:           var(--simai-lad);
+  --fokus-sirka:     2px;
+  --fokus-odsadenie: 3px;
+
+  /* ---- PRÍSTUPNOSŤ — prečítaj si to skôr, než použiješ Signál na text -----
+
+     Signál #505FF8 na Obsidiáne #050609 má kontrast 4.09:1.
+       ✓ prejde na veľký text (≥ 24 px, alebo ≥ 19 px bold) a na UI prvky — 3:1
+       ✗ NEPREJDE na bežný malý text — vyžaduje sa 4.5:1
+
+     → Signál patrí na VÝPLNE tlačidiel, okraje a veľké display texty.
+     → Na malý akcentový text ber --akcent-text (#6C81FF, 5.32:1) alebo Ľad.
+
+     Overené skriptom: `node brand/contrast-check.mjs` */
+
+  /* ---- Typografia --------------------------------------------------------
+     Display: Jost 300 — najbližší dostupný ekvivalent tenkého geometrického
+     rezu vo wordmarku. Vždy verzálky a široké prestrkanie.
+     Text: Instrument Sans — čitateľná, o niečo teplejšia než všadeprítomný Inter.
+     Mono: JetBrains Mono — ukážky promptov v školiacich materiáloch. */
+
+  --font-display: 'Jost', 'Futura', 'Century Gothic', system-ui, sans-serif;
+  --font-text:    'Instrument Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono:    'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  /* Prestrkanie — podpis značky. Wordmark má ~0.32em; display texty ho echujú. */
+  --tracking-logo:    0.32em;
+  --tracking-display: 0.14em;
+  --tracking-eyebrow: 0.28em;
+  --tracking-text:    0;
+
+  /* Typografická škála — fluidná, aby nebolo treba desiatky breakpointov */
+  --size-hero:    clamp(2.75rem, 1.6rem + 5.2vw, 6rem);
+  --size-h1:      clamp(2.1rem, 1.4rem + 3.2vw, 3.75rem);
+  --size-h2:      clamp(1.6rem, 1.2rem + 1.8vw, 2.5rem);
+  --size-h3:      clamp(1.2rem, 1.05rem + 0.7vw, 1.5rem);
+  --size-lead:    clamp(1.05rem, 0.98rem + 0.5vw, 1.3rem);
+  --size-text:    1rem;
+  --size-maly:    0.9375rem;
+  --size-eyebrow: 0.75rem;
+
+  --lh-tesny:  1.05;
+  --lh-nadpis: 1.18;
+  --lh-text:   1.65;
+
+  /* ---- Rytmus ------------------------------------------------------------ */
+  --p-1: 0.25rem;  --p-2: 0.5rem;   --p-3: 0.75rem;  --p-4: 1rem;
+  --p-5: 1.5rem;   --p-6: 2rem;     --p-7: 3rem;     --p-8: 4rem;
+  --p-9: 6rem;     --p-10: 8rem;
+
+  --sirka-obsah: 1200px;
+  --sirka-text:  68ch;   /* nad túto šírku sa text zle číta */
+
+  --radius-s:  6px;
+  --radius-m:  12px;
+  --radius-l:  20px;
+  --radius-xl: 28px;
+
+  /* ---- Svetlo ------------------------------------------------------------
+     Logo má vlastné svetlo — jeden zdroj zľava hore, ostrý odlesk na hrane.
+     Tiene to echujú: mäkké, hlboké, nikdy sivé „bootstrap" tiene. */
+
+  --tien-s:  0 1px 2px rgba(0, 0, 0, 0.4);
+  --tien-m:  0 8px 24px -8px rgba(0, 0, 0, 0.65);
+  --tien-l:  0 24px 64px -16px rgba(0, 0, 0, 0.75);
+  --ziara:   0 0 0 1px rgba(80, 95, 248, 0.3), 0 8px 32px -8px rgba(80, 95, 248, 0.4);
+
+  /* Prechod svetla po povrchu — priamy odkaz na odlesk na hrane S */
+  --hrana: linear-gradient(
+    100deg,
+    transparent 0%,
+    rgba(236, 227, 222, 0.14) 42%,
+    rgba(255, 255, 255, 0.34) 50%,
+    rgba(156, 175, 218, 0.14) 58%,
+    transparent 100%
+  );
+
+  /* Dva materiály — gradient, ktorý nesie celú značkovú myšlienku.
+     Teplý kameň (človek) prechádza do skla (AI). Používaj striedmo:
+     na jeden prvok na obrazovku, nikdy na veľké plochy. */
+  --dva-materialy: linear-gradient(
+    135deg,
+    var(--simai-piesok) 0%,
+    var(--simai-sampanske) 26%,
+    var(--simai-sklo) 62%,
+    var(--simai-signal) 100%
+  );
+
+  /* ---- Pohyb -------------------------------------------------------------
+     Pomalý, s váhou. Materiály v logu sú ťažké — kameň a sklo, nie guma.
+     Nikdy pruženie, nikdy „bounce". */
+
+  --ease:      cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-mäkky: cubic-bezier(0.4, 0, 0.2, 1);
+  --cas-rychly: 180ms;
+  --cas-zakl:   420ms;
+  --cas-pomaly: 640ms;
+}
+
+/* ==========================================================================
+   Svetlý režim — „Piesok"
+   --------------------------------------------------------------------------
+   Značka je primárne tmavá; svetlá verzia existuje pre tlač, dokumenty
+   a e-mail, kde tmavé plochy nefungujú. Nie je to inverzia — je to teplý
+   papierový povrch, aby ostalo zachované teplo z bronzovej časti loga.
+   ========================================================================== */
+
+[data-theme='light'] {
+  --bg:              var(--simai-piesok);
+  --bg-povrch:       #F7F2EE;
+  --bg-povrch-hover: #FFFFFF;
+
+  --text:            #17181D;
+  --text-tlmeny:     #4A4F5E;
+  --text-slaby:      #5E6473; /* stmavené z #6B7183 — to dávalo len 3.85:1 */
+  --text-teply:      var(--simai-bronz);
+
+  --akcent:          #3B47D6; /* Signál stmavený — na piesku dá 6.3:1 */
+  --akcent-hover:    #2B36B8;
+  --akcent-text:     #3B47D6;
+
+  --okraj:           rgba(92, 80, 69, 0.2);
+  --okraj-vyrazny:   rgba(92, 80, 69, 0.38);
+  --okraj-teply:     rgba(92, 80, 69, 0.26);
+
+  --tien-s: 0 1px 2px rgba(92, 80, 69, 0.12);
+  --tien-m: 0 8px 24px -8px rgba(92, 80, 69, 0.22);
+  --tien-l: 0 24px 64px -16px rgba(92, 80, 69, 0.28);
+}

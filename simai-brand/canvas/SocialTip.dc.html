@@ -1,0 +1,74 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap">
+  <style>
+    body { margin: 0; background: #050609; }
+    a { color: #6C81FF; } a:hover { color: #9CAFDA; }
+    * { box-sizing: border-box; }
+  </style>
+</helmet>
+
+<!-- LinkedIn / Instagram — štvorec 1080×1080. Obal karuselu alebo praktický tip. -->
+<div style="width: 1080px; height: 1080px; background: #050609; font-family: 'Instrument Sans', system-ui, sans-serif; color: #FEFEFE; padding: 88px; display: flex; flex-direction: column; gap: 48px; overflow: hidden">
+
+  <div style="display: flex; align-items: center; justify-content: space-between">
+    <div style="display: flex; align-items: center; gap: 20px">
+      <div style="font-family: 'JetBrains Mono', monospace; font-size: 22px; color: #050609; background: {{accent}}; padding: 10px 20px; border-radius: 8px">01</div>
+      <div style="font-family: 'Jost', sans-serif; font-size: 20px; letter-spacing: 0.28em; text-transform: uppercase; color: #AB9D95">
+        Tip do praxe
+      </div>
+    </div>
+    <svg viewBox="0 0 70 100" style="height: 64px; width: auto">
+      <defs>
+        <linearGradient id="tpg" x1="0" y1="0" x2="0.35" y2="1">
+          <stop offset="0%" stop-color="#ECE3DE"/><stop offset="24%" stop-color="#AB9D95"/>
+          <stop offset="58%" stop-color="#7A8199"/><stop offset="100%" stop-color="#505FF8"/>
+        </linearGradient>
+      </defs>
+      <path d="M63 27C63 14 50 7 35 7C20 7 7 13 7 26C7 38 18 43 35 49C52 55 62 61 62 74C62 87 50 93 35 93C20 93 7 87 7 75" fill="none" stroke="url(#tpg)" stroke-width="12"/>
+    </svg>
+  </div>
+
+  <h1 style="font-family: 'Jost', sans-serif; font-weight: 200; font-size: 88px; line-height: 1.08; letter-spacing: 0.03em; text-transform: uppercase; margin: 0; color: #FEFEFE">
+    Tri veci,<br>ktoré AI<br>nedaj nikdy
+  </h1>
+
+  <div style="display: flex; flex-direction: column; gap: 24px; margin-top: auto">
+    <div style="display: flex; gap: 24px; align-items: flex-start; padding-bottom: 24px; border-bottom: 1px solid rgba(77,88,116,0.32)">
+      <span style="font-family: 'JetBrains Mono', monospace; font-size: 24px; color: #6C81FF; flex: none">01</span>
+      <span style="font-size: 30px; line-height: 1.4; color: #ECE3DE">Rodné čísla a zdravotné údaje klientov</span>
+    </div>
+    <div style="display: flex; gap: 24px; align-items: flex-start; padding-bottom: 24px; border-bottom: 1px solid rgba(77,88,116,0.32)">
+      <span style="font-family: 'JetBrains Mono', monospace; font-size: 24px; color: #6C81FF; flex: none">02</span>
+      <span style="font-size: 30px; line-height: 1.4; color: #ECE3DE">Zmluvy, ktoré máte pod mlčanlivosťou</span>
+    </div>
+    <div style="display: flex; gap: 24px; align-items: flex-start">
+      <span style="font-family: 'JetBrains Mono', monospace; font-size: 24px; color: #6C81FF; flex: none">03</span>
+      <span style="font-size: 30px; line-height: 1.4; color: #ECE3DE">Prístupové heslá — ani „len na otestovanie"</span>
+    </div>
+  </div>
+
+  <div style="display: flex; align-items: center; justify-content: space-between; padding-top: 32px; border-top: 1px solid rgba(171,157,149,0.34)">
+    <span style="font-size: 24px; color: #7C8AA8">Celý zoznam v komentároch ↓</span>
+    <span style="font-family: 'Jost', sans-serif; font-size: 24px; letter-spacing: 0.32em; text-transform: uppercase; color: #FEFEFE">simai.sk</span>
+  </div>
+
+</div>
+</x-dc>
+
+<script data-dc-script data-props='{"accent":{"editor":"color","default":"#505FF8","options":["#505FF8","#6C81FF","#AB9D95","#5C5045"],"section":"Značka"},"$preview":{"width":1080,"height":1080}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { accent: this.props.accent ?? '#505FF8' };
+  }
+}
+</script>
+</body>
+</html>
