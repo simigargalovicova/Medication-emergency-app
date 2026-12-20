@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<title>69. Chemoterapeutiká malígnych ochorení – prehľad skupín a nežiaduce účinky</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@700;800;900&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1d1530; --cream:#fbf8f3;
+  --lav:#ece3fb;  --lav-d:#c9b6ef;
+  --pink:#fbe4e8; --pink-d:#efbcc5;
+  --yel:#fdf3dd;  --yel-d:#efd9a6;
+  --blu:#e3effb;  --blu-d:#a9cdee;
+  --grn:#e7f5e4;  --grn-d:#b6dcb0;
+  --acc:#e0457b;
+  --T:'Sofia Sans Extra Condensed','Arial Narrow',sans-serif;
+  --H:'Patrick Hand','Comic Neue',sans-serif;
+}
+@page{ size:A4; margin:11mm 11mm 14mm;
+  @bottom-left{ content:"[NÁZOV ZNAČKY] · Farmakológia – vypracované otázky"; font:7.5pt 'Patrick Hand'; color:#8a8197; }
+  @bottom-right{ content:counter(page); font:800 10pt 'Sofia Sans Extra Condensed'; color:#1d1530; } }
+*{ box-sizing:border-box; }
+html{ background:#ddd; }
+body{ margin:0 auto; max-width:188mm; background:var(--cream); color:var(--ink); font:400 11.6pt/1.28 var(--H);
+  -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+@media screen{ body{ padding:11mm; max-width:210mm; } }
+@media print{ html{ background:#fff; } }
+
+/* titulné pruhy */
+.title{ background:var(--lav); border:1.2pt solid var(--lav-d); border-radius:6mm; text-align:center; padding:3mm 6mm 4mm; margin:6mm 0 3mm; break-after:avoid; position:relative; }
+.title h1,.title h2{ font:900 30pt/0.95 var(--T); text-transform:uppercase; margin:0; letter-spacing:-.005em; }
+.title h2{ font-size:24pt; }
+.title .sub{ display:inline-block; background:#fff; border-radius:8mm; padding:.5mm 8mm 1mm; margin-top:2mm; font:400 15pt/1.1 var(--H); }
+.title .num{ position:absolute; top:3mm; right:4mm; background:rgba(90,90,90,.85); color:#fff; font:400 11pt var(--H); padding:.8mm 3mm; border-radius:5mm; }
+.sq{ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12'%3E%3Cpath d='M2 8 Q50 2 100 6 T198 5' fill='none' stroke='%23e0457b' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E") bottom/100% 3mm no-repeat; padding-bottom:2mm; }
+
+/* panely */
+.p{ background:var(--bg); border:1.2pt solid var(--bd); border-radius:5mm; padding:3.5mm 5mm; margin:0 0 2.5mm; break-inside:avoid; }
+.pink{ --bg:var(--pink); --bd:var(--pink-d); } .yel{ --bg:var(--yel); --bd:var(--yel-d); }
+.blu{ --bg:var(--blu); --bd:var(--blu-d); }   .grn{ --bg:var(--grn); --bd:var(--grn-d); }
+.lav{ --bg:var(--lav); --bd:var(--lav-d); }
+.split{ display:grid; grid-template-columns:1fr 62mm; gap:5mm; align-items:center; }
+.split.l{ grid-template-columns:62mm 1fr; }
+.split img{ width:100%; display:block; }
+.p h3{ font:800 17pt/1 var(--T); margin:0 0 1.5mm; }
+.p p{ margin:0 0 1.5mm; } .p p:last-child{ margin:0; }
+ul{ margin:0; padding-left:5mm; } li{ margin-bottom:.6mm; }
+b{ font-weight:400; background:linear-gradient(transparent 58%, #ffe27a 58%); }
+.tag{ display:inline-block; background:var(--pink-d); border:1.2pt solid #d58a98; border-radius:5mm; padding:.3mm 4mm .8mm; font:800 13pt/1 var(--T); text-transform:uppercase; margin-bottom:2mm; }
+.lead{ display:inline-block; background:#fad3de; color:#c2335f; border-radius:4mm; padding:0 2.5mm; }
+
+/* riadky skupín */
+.row{ display:grid; grid-template-columns:44mm 1fr 18mm; gap:4mm; align-items:center; }
+.row .n{ font:800 15pt/1 var(--T); }
+.row .n small{ display:block; font:400 11pt var(--H); color:#6b5f7d; margin-top:.8mm; }
+.pill{ display:inline-block; background:#fff; border:1.2pt solid var(--ink); border-radius:5mm; padding:.2mm 2.5mm; text-align:center; font-size:10.5pt; }
+
+/* akrostich */
+.acr{ display:grid; grid-template-columns:12mm 1fr; align-items:center; }
+.acr .L{ font:900 30pt/1 var(--T); color:var(--acc); }
+
+/* bublina */
+.say{ display:grid; grid-template-columns:30mm 1fr; gap:4mm; align-items:center; }
+.bub{ background:#fdfaff; border:1.5pt solid var(--ink); border-radius:8mm; padding:2.5mm 5mm; text-align:center; font-size:14pt; position:relative; }
+.bub::before{ content:""; position:absolute; left:-4mm; top:50%; transform:translateY(-50%); border:2.2mm solid transparent; border-right:3.5mm solid var(--ink); }
+
+/* orgány */
+.org{ display:grid; grid-template-columns:5mm 1fr; gap:1mm 2mm; align-items:baseline; font-size:11pt; }
+.dot{ width:3.2mm; height:3.2mm; border-radius:50%; background:var(--acc); display:inline-block; }
+
+.cycle{ display:grid; grid-template-columns:52mm 1fr; gap:5mm; align-items:center; }
+.cycle svg{ width:52mm; height:52mm; }
+.blank{ display:flex; align-items:flex-end; gap:3mm; height:8.5mm; }
+.blank .L{ font:900 18pt/1 var(--T); width:6mm; color:var(--acc); }
+.blank .ln{ flex:1; border-bottom:1.2pt solid var(--ink); margin-bottom:1.2mm; }
+.note{ font-size:9pt; color:#6b5f7d; margin-top:4mm; }
+.brk{ break-before:page; }
+</style>
+</head>
+<body>
+
+<div class="title" style="margin-top:0">
+  <span class="num">69/92</span>
+  <h1>Chemoterapeutiká</h1>
+  <div class="sub">Prehľad skupín a nežiaduce účinky</div>
+</div>
+
+<div class="p grn">
+  <span class="tag" style="background:var(--grn-d);border-color:#8fbf88">V skratke</span>
+  <ul>
+    <li>Cytostatiká zasahujú <b>rýchlo sa deliace bunky</b>, nádorové aj zdravé.</li>
+    <li>Preto poškodzujú <b>kostnú dreň, sliznicu GIT, vlasy a gonády</b>.</li>
+    <li>Skupiny: alkylačné látky, antimetabolity, cytotoxické ATB, inhibítory mitózy a topoizomeráz, enzýmy, hormóny, cielená liečba.</li>
+    <li>Najčastejší <b>dávku limitujúci NÚ je myelosupresia</b>.</li>
+  </ul>
+</div>
+
+<!-- ============ PRINCÍP ============ -->
+<div class="title"><h2>Princíp – pomysli na <span class="sq">kosačku</span></h2></div>
+
+<div class="p pink split">
+  <div>
+    <h3>Kosí všetko, čo rastie rýchlo</h3>
+    <p>Kosačka nerozlišuje burinu od kvetov. Cytostatiká tiež zasiahnu <b>všetky rýchlo sa deliace bunky</b>.</p>
+    <p><span class="lead">Burina</span> = nádor<br><span class="lead">Kvety</span> = kostná dreň, sliznica GIT, vlasy, gonády<br><span class="lead">Nízka tráva</span> = bunky v pokoji (G₀), tie kosačka nezasiahne</p>
+  </div>
+  <img src="img/kosacka-farba.png" alt="">
+</div>
+
+<div class="p yel">
+  <h3>Citlivosť nádorov na chemoterapiu</h3>
+  <ul>
+    <li><b>Chemosenzitívne:</b> CHT vždy, často kombinovaná – akútne leukémie, Hodgkinov lymfóm, nádory semenníkov.</li>
+    <li><b>Stredne chemosenzitívne:</b> CHT nie je prvá voľba – karcinóm prsníka, kolorektálny karcinóm, mnohopočetný myelóm.</li>
+    <li><b>Chemorezistentné:</b> CHT iba doplnková – melanóm, karcinóm pankreasu, renálne a hepatocelulárne nádory.</li>
+  </ul>
+</div>
+
+<div class="p blu">
+  <h3>Typy chemoterapie</h3>
+  <ul>
+    <li><b>Kuratívna</b> – cieľom je vyliečenie.</li>
+    <li><b>Adjuvantná</b> – po operácii alebo rádioterapii, znižuje riziko návratu.</li>
+    <li><b>Neoadjuvantná</b> – pred operáciou, zmenší nádor.</li>
+    <li><b>Udržiavacia</b> – nízke dávky na predĺženie remisie.</li>
+    <li><b>Paliatívna</b> – predĺženie a zlepšenie kvality života.</li>
+  </ul>
+</div>
+
+<div class="p grn">
+  <h3>Prečo cytostatiká kombinujeme</h3>
+  <ul>
+    <li>Liečivá s <b>rôznym mechanizmom</b> a <b>rôznou toxicitou</b> zvýšia účinok bez sčítania rovnakých NÚ.</li>
+    <li>Spomalí sa vznik <b>rezistencie</b>. Príklad: protokol <b>R-CHOP</b> pri non-Hodgkinovom lymfóme (rituximab, cyklofosfamid, doxorubicín, vinkristín, prednizón).</li>
+    <li>Podávame <b>v cykloch</b>, aby sa medzi nimi obnovila kostná dreň.</li>
+  </ul>
+</div>
+
+<div class="p lav say">
+  <img src="img/maska-farba.png" alt="" style="width:100%">
+  <div class="bub">Kto sa rýchlo delí, ten trpí. Nádorová bunka aj zdravá.</div>
+</div>
+
+<!-- ============ BUNKOVÝ CYKLUS ============ -->
+<div class="title"><h2>Bunkový cyklus</h2></div>
+<div class="p blu cycle">
+  <svg viewBox="0 0 200 200"><g transform="translate(100,100)" font-family="Patrick Hand" text-anchor="middle">
+    <path d="M0,-80 A80,80 0 0,1 75.2,27.4 L0,0Z" fill="#fdf3dd" stroke="#1d1530" stroke-width="1.5"/>
+    <path d="M75.2,27.4 A80,80 0 0,1 20.7,77.3 L0,0Z" fill="#fbe4e8" stroke="#1d1530" stroke-width="1.5"/>
+    <path d="M20.7,77.3 A80,80 0 0,1 -13.9,78.8 L0,0Z" fill="#ece3fb" stroke="#1d1530" stroke-width="1.5"/>
+    <path d="M-13.9,78.8 A80,80 0 0,1 0,-80 L0,0Z" fill="#e7f5e4" stroke="#1d1530" stroke-width="1.5"/>
+    <circle r="28" fill="#fff" stroke="#1d1530" stroke-width="1.5"/>
+    <text y="-2" font-size="13">bunkový</text><text y="12" font-size="13">cyklus</text>
+    <text x="45" y="-30" font-size="22">S</text><text x="50" y="52" font-size="18">G₂</text>
+    <text x="4" y="66" font-size="18">M</text><text x="-50" y="6" font-size="22">G₁</text>
+    <text x="-78" y="-72" font-size="16" fill="#8a8197">G₀</text></g></svg>
+  <div>
+    <p><span class="lead">Fázovo špecifické</span> liečivá účinkujú len v jednej fáze:</p>
+    <ul>
+      <li><b>S fáza:</b> antimetabolity, inhibítory topoizomerázy I</li>
+      <li><b>G₂/M fáza:</b> taxány, bleomycín (G₂), inhibítory topoizomerázy II</li>
+      <li><b>M fáza:</b> vinca alkaloidy</li>
+    </ul>
+    <p style="margin-top:1.5mm"><span class="lead">Fázovo nešpecifické</span> liečivá (alkylačné látky, cisplatina, väčšina cytotoxických ATB) zasiahnu aj bunky v pokoji. Bunky v <b>G₀</b> sú na väčšinu cytostatík necitlivé.</p>
+  </div>
+</div>
+
+<!-- ============ SKUPINY ============ -->
+<div class="title"><h2>Skupiny – pomysli na <span class="sq">náradie</span></h2></div>
+<div class="p pink" style="text-align:center"><img src="img/naradie-farba.png" alt="" style="width:92mm"></div>
+
+<div class="p yel row"><div class="n">Alkylačné látky<small>zošívačka</small></div><div>„Zošijú“ vlákna DNA krížovými väzbami → DNA sa nezreplikuje.<br><i>cyklofosfamid, ifosfamid, cisplatina, karboplatina, oxaliplatina, lomustín, busulfán, temozolomid</i></div><span class="pill">nešpecifické</span></div>
+<div class="p blu row"><div class="n">Antimetabolity<small>falošná tehla</small></div><div>Vydávajú sa za stavebné kamene (kyselina listová, puríny, pyrimidíny) → chybná syntéza DNA.<br><i>metotrexát, 5-fluorouracil, kapecitabín, cytarabín, gemcitabín, 6-merkaptopurín</i></div><span class="pill">S</span></div>
+<div class="p grn row"><div class="n">Cytotoxické ATB<small>klin</small></div><div>Vklinia sa medzi bázy DNA (interkalácia), inhibujú topoizomerázu II, tvoria voľné radikály.<br><i>doxorubicín, daunorubicín, bleomycín, mitomycín</i></div><span class="pill">nešpecifické</span></div>
+<div class="p pink row"><div class="n">Inhibítory mitózy<small>nožnice</small></div><div>Pokazia mitotické vretienko → bunka sa nevie rozdeliť na dve.<br><i>vinkristín, vinblastín, vinorelbín, paklitaxel, docetaxel</i></div><span class="pill">M, G₂/M</span></div>
+<div class="p lav row"><div class="n">Inhibítory topoizomeráz<small>zips</small></div><div>Zaseknú „zips“ DNA → zlomy vlákien.<br><i>topo I: irinotekán, topotekán; topo II: etopozid</i></div><span class="pill">S, G₂</span></div>
+
+<div class="p yel">
+  <h3>Ďalšie skupiny</h3>
+  <ul>
+    <li><b>Enzýmy:</b> asparagináza, pegaspargáza – ALL u detí.</li>
+    <li><b>Hormóny a antihormóny:</b> kortikoidy, analógy GnRH (goserelín, leuprorelín), tamoxifén, inhibítory aromatázy (letrozol, anastrozol), antiandrogény (flutamid, bikalutamid), abiraterón.</li>
+    <li><span class="pill">-tinib</span> inhibítory tyrozínkináz: imatinib, erlotinib, sorafenib; <span class="pill">-ciklib</span> inhibítory CDK4/6: palbociklib.</li>
+    <li><span class="pill">-mab</span> monoklonálne protilátky: rituximab (CD20), trastuzumab (HER2), bevacizumab (VEGF), cetuximab (EGFR).</li>
+    <li><b>Iné:</b> bortezomib, interferón α, IL-2, rádiojód ¹³¹I, lenalidomid.</li>
+  </ul>
+</div>
+<div class="p blu">
+  <h3>Rezistencia</h3>
+  <p>Môže byť <b>vrodená</b> (melanóm) alebo <b>získaná</b>. Pri <b>mnohopočetnej liekovej rezistencii (MDR)</b> nádorová bunka zvýši tvorbu <b>P-glykoproteínu</b>, pumpy, ktorá liečivo vypumpuje z bunky. Rezistencia býva <b>skrížená</b> aj na štruktúrne odlišné cytostatiká.</p>
+</div>
+
+<!-- ============ SPOLOČNÉ NÚ ============ -->
+<div class="title"><h2>Spoločné NÚ – chemoterapia nosí <span class="sq">masku</span></h2></div>
+<div class="p pink split l">
+  <img src="img/maska-farba.png" alt="">
+  <div>
+    <span class="tag">Mysli na MASKU</span>
+    <p>Nežiaduce účinky vznikajú v tkanivách, ktoré sa delia rovnako rýchlo ako nádor. Každé písmeno slova <b>MASKA</b> je jeden z nich.</p>
+  </div>
+</div>
+<div class="p yel acr"><span class="L">M</span><div><b>Myelosupresia</b> – leukopénia (infekcie), trombocytopénia (krvácanie), anémia</div></div>
+<div class="p blu acr"><span class="L">A</span><div><b>Alopécia</b> – väčšinou reverzibilná</div></div>
+<div class="p grn acr"><span class="L">S</span><div><b>Sterilita</b> a teratogenita – útlm tvorby pohlavných buniek, amenorea, azoospermia</div></div>
+<div class="p pink acr"><span class="L">K</span><div><b>Karcinogenita</b> – sekundárne malignity, najmä akútne leukémie po alkylačných látkach</div></div>
+<div class="p lav acr"><span class="L">A</span><div><b>Afty a GIT</b> – stomatitída, mukozitída, nauza, vracanie, hnačka, strata chuti</div></div>
+<p style="margin:1mm 2mm 3mm">Ďalej: únava, strata hmotnosti, zlé hojenie rán, spomalenie rastu u detí, <b>hyperurikémia</b> pri rýchlom rozpade nádoru.</p>
+
+<div class="p yel">
+  <h3>Myelosupresia podľa sily</h3>
+  <p><span class="lead" style="background:#f7c9c9;color:#b02a2a">Silná</span> cyklofosfamid, doxorubicín, cytarabín, vinblastín, nitrozourey</p>
+  <p><span class="lead" style="background:#fde2b8;color:#a35d00">Stredná</span> karboplatina, etopozid, metotrexát, 5-fluorouracil</p>
+  <p><span class="lead" style="background:#d7efd2;color:#2e7d32">Slabá</span> bleomycín, vinkristín</p>
+</div>
+
+<!-- ============ ORGÁNOVÁ TOXICITA ============ -->
+<div class="title"><h2>Kde to bolí? <span class="sq">Orgánová toxicita</span></h2></div>
+<div class="p blu split l" style="grid-template-columns:58mm 1fr">
+  <img src="img/telo-farba.png" alt="">
+  <div class="org">
+    <span class="dot"></span><div><b>Uši:</b> cisplatina – ototoxicita</div>
+    <span class="dot"></span><div><b>Srdce:</b> doxorubicín – kumulatívna, ireverzibilná kardiotoxicita (dexrazoxán); trastuzumab, najmä s antracyklínmi</div>
+    <span class="dot"></span><div><b>Pľúca:</b> bleomycín – pľúcna fibróza</div>
+    <span class="dot"></span><div><b>Obličky:</b> cisplatina, metotrexát (kryštalúria) – dostatočná hydratácia</div>
+    <span class="dot"></span><div><b>Močový mechúr:</b> cyklofosfamid, ifosfamid – hemoragická cystitída (akroleín) → mesna</div>
+    <span class="dot"></span><div><b>Črevo:</b> irinotekán – hnačka (atropín, loperamid); 5-FU – mukozitída</div>
+    <span class="dot"></span><div><b>Nervy rúk a nôh:</b> vinkristín, paklitaxel, oxaliplatina (vyvolaná chladom), bortezomib</div>
+    <span class="dot"></span><div><b>Kostná dreň:</b> väčšina cytostatík</div>
+  </div>
+</div>
+
+<div class="p yel">
+  <h3>Ďalšie typické NÚ</h3>
+  <ul>
+    <li><b>Metotrexát:</b> mukozitída, hepatotoxicita; antidotum <b>leukovorín</b> (kalciumfolinát).</li>
+    <li><b>6-merkaptopurín:</b> hepatotoxicita; s <b>alopurinolom</b> treba znížiť dávku.</li>
+    <li><b>Paklitaxel:</b> hypersenzitivita → premedikácia dexametazónom a difenhydramínom.</li>
+    <li><b>Vinkristín:</b> nikdy nepodávať intratekálne; zápcha.</li>
+    <li><b>Asparagináza:</b> hypersenzitivita, pankreatitída, hyperglykémia, poruchy zrážania.</li>
+    <li><b>Prokarbazín:</b> s alkoholom antabusový účinok, s tyramínom hypertenzná kríza.</li>
+  </ul>
+</div>
+<div class="p grn">
+  <h3>Cielená a hormonálna liečba</h3>
+  <ul>
+    <li><b>Imatinib:</b> edémy, predĺženie QT intervalu.</li>
+    <li><b>Erlotinib, cetuximab:</b> vyrážky podobné akné.</li>
+    <li><b>Bevacizumab:</b> hypertenzia, krvácanie, tromboembólia, zlé hojenie rán, perforácia GIT.</li>
+    <li><b>Rituximab:</b> infúzne reakcie, chrípke podobný syndróm → premedikácia.</li>
+    <li><b>Tamoxifén:</b> tromboembólia, návaly tepla, karcinóm endometria.</li>
+    <li><b>Inhibítory aromatázy:</b> osteoporóza.</li>
+  </ul>
+</div>
+
+<!-- ============ ZMIERNENIE ============ -->
+<div class="title"><h2>Ako NÚ <span class="sq">zmierniť</span></h2></div>
+<div class="p pink">
+  <ul>
+    <li><b>Antiemetiká</b> (napr. antagonisty 5-HT₃ receptorov) proti nauzee a vracaniu.</li>
+    <li><b>Rastové faktory</b> krvotvorby pri útlme kostnej drene.</li>
+    <li><b>Antidotá:</b> mesna (močový mechúr), leukovorín (metotrexát), dexrazoxán (srdce).</li>
+    <li><b>Hydratácia</b> pri cisplatine a metotrexáte, prevencia hyperurikémie.</li>
+    <li><b>Krvný obraz</b> pred každým cyklom a úprava dávky.</li>
+  </ul>
+</div>
+
+<div class="p yel">
+  <span class="tag" style="background:var(--yel-d);border-color:#d9bb6f">Precvič si</span>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:0 8mm">
+    <div><div class="blank"><span class="L">M</span><span class="ln"></span></div><div class="blank"><span class="L">A</span><span class="ln"></span></div><div class="blank"><span class="L">S</span><span class="ln"></span></div><div class="blank"><span class="L">K</span><span class="ln"></span></div><div class="blank"><span class="L">A</span><span class="ln"></span></div></div>
+    <div style="font-size:11pt"><p style="margin:2mm 0 1mm">Doplň orgán:</p>
+      <p>cyklofosfamid → ____________</p><p>doxorubicín → ____________</p><p>bleomycín → ____________</p><p>vinkristín → ____________</p></div>
+  </div>
+</div>
+
+<div class="p lav say">
+  <img src="img/maska-farba.png" alt="" style="width:100%">
+  <div class="bub">Cyklofosfamid → mechúr, cisplatina → obličky a uši, doxorubicín → srdce, bleomycín → pľúca, vinkristín → nervy.</div>
+</div>
+
+<p class="note">Študijná pomôcka na prípravu na skúšku. Nenahrádza učebnicu, súhrn charakteristických vlastností lieku (SPC) ani klinické odporúčania.</p>
+</body>
+</html>
