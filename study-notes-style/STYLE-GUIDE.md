@@ -222,3 +222,78 @@ Aspect ratio: [1:1 | 4:3 | 3:4].
 - **`hy-*` pastelové vizuálne karty** (≈ 2:3): navrchu malý riadok série vo verzálkach, obrovský hrubý zaoblený nadpis, pod ním pastelová pilulka s podnadpisom. Nižšie široká farebná roztomilá ilustrácia s ručne písanými popiskami a šípkami, jedna súhrnná veta, **tri rovnaké tónované panely** (ružový, mätový, maslovo žltý), každý s ikonou, nadpisom vo verzálkach a 2–3 riadkami, a pruh cez celú šírku v levanduľovej farbe s ikonou a pilulkou „memory hook“. V päte drobné upozornenie a zdroj.
 - **`card-*` karty na milimetrovom papieri** (štvorec): svetlosivý milimetrový papier, obrovský čierny zúžený bezpätkový nadpis s mätovou pilulkou podnadpisu, jeden lesklý render predmetu v strede a mätové štítky s hranatými odkazovými čiarami, ktoré vypisujú položky v dvoch stĺpcoch po stranách. V pravom dolnom rohu čierna záložka.
 - **`byg-*` časopisecké strany s prípadmi** (2:3): tenký riadok s rubrikou a čiara navrchu, veľký pätkový nadpis a pätkový podnadpis, **štyri očíslované karty v kvadrantoch** (01–04, každá vlastnou farbou: tyrkysová, okrová, červená, modrá) s tónovanými pruhmi nadpisov okolo akvarelovej ilustrácie v strede, spojené tenkými farebnými čiarami s bodkou na konci. V tenkej päte upozornenie a číslo strany.
+
+---
+
+# Štýl 2: Kroková infografika „komiksový pás“ (podľa vašich nahraných vzoriek)
+
+Tento štýl vychádza z dvoch infografík, ktoré ste nahrali (krokový reťazec o krvných doštičkách a o účinku lieku). Je **plnofarebný**, nie omaľovánka. Šablóna: **`template-kroky.html`**.
+
+## 1. Architektúra
+| Vlastnosť | Špecifikácia |
+|---|---|
+| Formát | **2:3 na výšku**, 1024 × 1536 px vo vzorke → šablóna 1080 × 1620 px (Instagram ho zobrazí orezaný na 4:5 v mriežke, celý po otvorení) |
+| Okraje | Hore ~8 % a dole ~6 % bieleho miesta; po bokoch iba ~1,5 %, panely idú takmer od okraja po okraj |
+| Štruktúra | **3–4 panely nad sebou** s rovnakou výškou, medzi nimi ~4 % medzera s bodkovanou šípkou nadol |
+| Panel | Rozdelený na **text vľavo (~41 %)** a **obrázok vpravo (~59 %)**. Posledný panel môže mať scénu cez celú šírku v spodnej polovici (napr. cieva) |
+| Tok čítania | Zhora nadol ako komiks: **situácia → signál → reakcia → výsledok**, alebo pri lieku **liek koná → cieľ je zablokovaný → menej produktu** |
+
+## 2. Farby
+| Prvok | Výplň | Čiarkovaný okraj |
+|---|---|---|
+| Panel 1 | ružová `#fde3ec` | `#f08cab` |
+| Panel 2 | maslovo žltá `#fdf3c8` | `#f2c94c` |
+| Panel 3 | svetlozelená `#e6f7d6` | `#9bd77b` |
+| Panel 4 / posledný | svetlomodrá `#dcedfb` | `#7dbdeb` |
+
+- Poradie farieb je pevné (ružová → žltá → zelená → modrá). Pri 3 paneloch sa zelená vynecháva a posledný panel je vždy modrý („výsledok“).
+- Text a šípky: tmavomodrá `#1f2a44`. Obrysy bublín: tmavočervenohnedá `#7a2e2e`.
+- Zvýrazňovač za kľúčovým slovom: žltá `#ffe27a` alebo ružová `#f8c6d3`, tvar zaoblenej pilulky. Striedajte ich, napr. žltá pre dej, ružová pre látku alebo cieľ.
+- Pokles alebo zákaz: červená `#d0312d` (šípka ↓, krížik ✕, dopravná značka zákazu).
+
+## 3. Typografia
+- **Jedno písmo**: zaoblené ručne písané bezpätkové písmo (šablóna: **Mali 600**, má celú slovenskú diakritiku).
+- Text panelu: ~46 px pri šírke 1080, riadkovanie 1,2, zarovnaný vľavo, 2–4 riadky.
+- **Jedna veta na panel, 4–8 slov, končí bodkou.** Práve jedno slovo alebo fráza je zvýraznená.
+- Bubliny: 30–36 px, tučné, 1–3 slová; látky v oblačnej bubline VERZÁLKAMI.
+
+## 4. Ilustrácie
+- **Kawaii postavičky** s bodkovými očami, ružovými líčkami, malými rukami a nohami a jemným eliptickým tieňom pod sebou.
+- Technika: mäkké farbičky alebo fixky, tenký teplý hnedočervený obrys, jemná textúra, žiadne tvrdé tiene.
+- **Ten istý hrdina vo všetkých paneloch** (napr. bunka), mení sa iba jeho emócia: zmätený (?) → nadšený → spokojný → smutný.
+- **Liek ako superhrdina**: guľatá tabletka s plášťom, prísnym obočím a čiarami pohybu.
+- **Metafory**: megafón = signál, dvere so štítkom = enzým alebo receptor, prečiarknutý megafón = signál zablokovaný, kopa postavičiek = zhluk.
+- Doplnky: krátke žlté čiarky „energie“, čiary pohybu, otázniky a výkričníky.
+
+## 5. Šablóna `template-kroky.html`
+- **Variant 1:** 4 kroky (príčinný reťazec). **Variant 2:** 3 kroky (zásah lieku).
+- Text panelu prepíšete priamo v HTML a kľúčové slovo obalíte `<span class="hl y">` (žltá) alebo `<span class="hl p">` (ružová).
+- Obrázok vložíte do `.slot` ako `<img src="...">`. Bubliny (`.bubble.talk`, `.bubble.cloud`, `.bubble.label`) sú v HTML, takže **text v nich bude vždy správne po slovensky**. AI generátory často kazia diakritiku. Polohu bubliny meníte v jej `style` (left/right/top, width/height).
+- Export: v Chrome Tlačiť → Uložiť ako PDF (okraje Žiadne, Grafika pozadia zapnutá), alebo v DevTools „Capture node screenshot“ na prvku `.canvas` pre PNG na Instagram.
+
+## 6. Prompt na AI obrázky do panelov
+
+**Slovensky (na pochopenie a úpravy)**
+```
+[POSTAVA, napr. roztomilá ružová ostnatá bunka] [ČINNOSŤ, napr. kričí do megafónu], [EMÓCIA],
+kawaii štýl, bodkové oči, ružové líčka, malé ruky a nohy, jemný eliptický tieň pod postavou,
+detská knižná ilustrácia, mäkké farbičky a fixky, tenký teplý hnedočervený obrys, pastelové farby,
+krátke žlté čiarky energie a čiary pohybu okolo, izolované na čisto bielom pozadí.
+Negatívne: žiadny text, žiadne písmená, žiadne bubliny, žiadne pozadie, žiadny rám, žiadny fotorealizmus.
+Pomer strán 4:3.
+```
+
+**Anglicky (na kopírovanie do generátora)**
+```
+[CHARACTER, e.g. a cute pink spiky round cell] [ACTION, e.g. shouting into a megaphone], [EMOTION],
+kawaii style, dot eyes, rosy cheeks, tiny arms and legs, soft oval shadow under the character,
+children's book illustration, soft colored pencil and marker texture, thin warm reddish-brown outline,
+pastel colors, short yellow energy strokes and motion lines around it, isolated on a pure white background.
+Negative: no text, no letters, no speech bubbles, no background, no frame, no photorealism.
+Aspect ratio 4:3.
+```
+- Pre scénu v poslednom paneli: pomer strán **5:2**, „cross-section of a [ORGÁN/CIEVA] spanning the full width, same style“.
+- Aby bol hrdina v každom paneli rovnaký, opíšte ho vždy rovnakými slovami. Ak to generátor umožňuje, použite rovnaký seed alebo referenčný obrázok.
+
+## 7. Spojenie s omaľovánkou (voliteľné)
+Rovnaké rozloženie panelov funguje aj ako omaľovánka: v `:root` nastavte všetky `--*-bg` na `#ffffff`, okraje na `#111111`, zvýrazňovače vypnite (`--hl-yel` a `--hl-pink` na `transparent`) a obrázky generujte promptom zo štýlu 1 (§6).
