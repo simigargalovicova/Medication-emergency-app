@@ -1,35 +1,36 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="sk">
 <head>
 <meta charset="utf-8">
-<title>[TOPIC] — Coloring Study Page Template</title>
-<!-- Fonts: free Google Fonts that approximate the sampled look. Swap freely. -->
+<title>[TÉMA] — Šablóna študijnej omaľovánky</title>
+<!-- Písma: bezplatné Google Fonts s podporou slovenskej diakritiky, ktoré sa podobajú vzorkám. Môžete ich vymeniť. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Bungee+Outline&family=Fira+Sans+Condensed:ital,wght@0,400;0,600;0,800;1,400&family=Baloo+2:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Bungee+Outline&family=Fira+Sans+Condensed:ital,wght@0,400;0,600;0,800;1,400&display=swap" rel="stylesheet">
 <style>
 /* =========================================================
-   DESIGN TOKENS
+   DIZAJNOVÉ PREMENNÉ
    ========================================================= */
 :root{
   --paper:#ffffff;
-  --ink:#111111;            /* the only print color */
+  --ink:#111111;            /* jediná tlačová farba */
   --ink-soft:#333333;
-  --accent:var(--ink);      /* optional: set a category color, e.g. #1f8a8a */
+  --accent:var(--ink);      /* voliteľné: farba kategórie, napr. #1f8a8a */
 
-  --f-display:'Lilita One','Arial Rounded MT Bold',sans-serif;   /* heavy rounded */
-  --f-outline:'Bungee Outline','Lilita One',sans-serif;          /* section headers */
-  --f-body:'Fira Sans Condensed','Arial Narrow',sans-serif;      /* body copy */
-  --f-play:'Baloo 2','Comic Neue',sans-serif;                    /* arc mnemonics */
+  --f-display:'Baloo 2','Arial Rounded MT Bold',sans-serif;      /* hrubé zaoblené (800) */
+  --f-outline:'Bungee Outline','Baloo 2',sans-serif;          /* nadpisy sekcií */
+  --f-body:'Fira Sans Condensed','Arial Narrow',sans-serif;      /* základný text */
+  --f-play:'Baloo 2','Comic Neue',sans-serif;                    /* pomôcky na oblúku */
 
-  --rule:1.5pt;             /* horizontal dividers, solid boxes */
-  --dot:2.2pt;              /* dotted "ticket" boxes */
-  --dash:1.3pt;             /* dashed MOA / practice boxes */
+  --rule:1.5pt;             /* vodorovné čiary, plné rámčeky */
+  --dot:2.2pt;              /* bodkované rámčeky („lístky“) */
+  --dash:1.3pt;             /* čiarkované rámčeky: mechanizmus / precvičovanie */
   --gap:0.22in;
 }
 
 /* =========================================================
-   PAGE — US Letter portrait, no header/footer bars
+   STRANA — US Letter na výšku, bez hlavičky a päty
+   (pre A4 zmeňte 8.5in 11in → 210mm 297mm v @page aj v .page)
    ========================================================= */
 @page{ size:8.5in 11in; margin:0; }
 *{ box-sizing:border-box; }
@@ -46,14 +47,14 @@ body{ color:var(--ink); font-family:var(--f-body); font-size:10.5pt; line-height
 .page.even .folio{ left:auto; right:0.35in; }
 
 /* =========================================================
-   TYPE ROLES
+   TYPOGRAFICKÉ ROLY
    ========================================================= */
 .label{ font:800 10pt var(--f-body); text-transform:uppercase; letter-spacing:.02em; text-align:center; margin:0 0 .05in; }
 .label.sm{ font-size:8.5pt; text-align:left; }
-.name-outline{ /* outlined display names (white fill = colorable) */
-  font:400 30pt/1.02 var(--f-display); color:var(--paper);
+.name-outline{ /* obrysové názvy (biela výplň = na vyfarbenie) */
+  font:800 30pt/1.02 var(--f-display); color:var(--paper);
   -webkit-text-stroke:1.4pt var(--ink); paint-order:stroke fill; letter-spacing:.01em; }
-.name-heavy{ font:400 34pt/1 var(--f-display); margin:0; }
+.name-heavy{ font:800 34pt/1 var(--f-display); margin:0; }
 .h-outline{ font:400 20pt/1 var(--f-outline); text-transform:uppercase; letter-spacing:.02em; margin:0; }
 .h-outline.sm{ font-size:15pt; }
 .body-just{ text-align:justify; hyphens:auto; }
@@ -61,89 +62,89 @@ b,strong{ font-weight:800; }
 .tiny{ font-size:8.5pt; }
 
 /* =========================================================
-   MODULES
+   MODULY
    ========================================================= */
-/* Class pill (black, rounded, white heavy text) */
+/* Pilulka skupiny (čierna, zaoblená, biely hrubý text) */
 .pill{ display:inline-block; background:var(--ink); color:var(--paper);
-  font:400 26pt/1 var(--f-display); padding:.12in .22in; border-radius:.2in; }
-.pill.sm{ font-size:15pt; padding:.06in .16in; border-radius:.1in; }
+  font:800 26pt/1 var(--f-display); padding:.12in .22in; border-radius:.2in; }
+.pill.sm{ white-space:nowrap; font-size:15pt; padding:.06in .16in; border-radius:.1in; }
 
-/* Dotted "ticket" box — names, uses, mnemonic anchor */
+/* Bodkovaný „lístok“ — názvy, použitie, mnemotechnická kotva */
 .dotbox{ border:var(--dot) dotted var(--ink); padding:.1in .14in; }
 
-/* Dashed box — mechanism / practice */
+/* Čiarkovaný rámček — mechanizmus / precvičovanie */
 .dashbox{ border:var(--dash) dashed var(--ink); padding:.14in .2in; position:relative; }
 
-/* Solid box — side effects */
+/* Plný rámček — kľúčové body */
 .solidbox{ border:var(--rule) solid var(--ink); padding:.1in .16in; }
 
-/* Black tab callout (white text, slight offset shadow) */
+/* Čierna záložka s tipom (biely text, posunutý tieň) */
 .tab{ background:var(--ink); color:var(--paper); font:600 10.5pt/1.25 var(--f-body);
   padding:.05in .12in; display:inline-block; box-shadow:3pt 3pt 0 var(--ink-soft); }
 
 .rule{ border:0; border-top:var(--rule) solid var(--ink); margin:.12in 0; }
 
-/* Rx / class line */
+/* Značka / riadok skupiny */
 .rx{ text-align:center; }
-.rx .mark{ font:400 18pt var(--f-display); letter-spacing:.04em; }
+.rx .mark{ font:800 18pt var(--f-display); letter-spacing:.04em; }
 .rx .cls{ font-size:9.5pt; }
 
-/* USES row */
+/* Riadok POUŽITIE */
 .uses{ display:grid; grid-template-columns:auto 1fr; align-items:center; gap:.15in; }
 .uses p{ margin:0; font-size:12pt; text-align:center; line-height:1.15; }
 
-/* Note with underlined lead + hand-drawn arrow */
+/* Poznámka s podčiarknutým úvodom + ručne kreslená šípka */
 .note{ font-size:9.5pt; line-height:1.2; position:relative; padding-right:.35in; }
 .note u{ font-weight:800; }
 .note svg{ position:absolute; right:0; top:-.05in; width:.3in; height:.55in; }
 
-/* Mnemonic anchor: CLASS / Think / OBJECT */
+/* Mnemotechnická kotva: TÉMA / Pomysli na / PREDMET */
 .anchor{ text-align:center; padding:.08in .1in .1in; }
-.anchor .a1,.anchor .a3{ font:400 26pt/1.05 var(--f-display); text-transform:uppercase; display:block; }
+.anchor .a1,.anchor .a3{ font:800 26pt/1.05 var(--f-display); text-transform:uppercase; display:block; }
 .anchor .a2{ font-size:22pt; display:block; margin:.02in 0; }
 
-/* Analogy bullets */
+/* Odrážky s analógiou */
 .bullets{ margin:.12in 0 0; padding-left:.2in; font-size:10.5pt; line-height:1.22; }
 .bullets li{ margin-bottom:.04in; }
 
-/* Illustration slot */
+/* Miesto na ilustráciu */
 .slot{ border:1pt dashed #9a9a9a; display:flex; align-items:center; justify-content:center;
   text-align:center; color:#8a8a8a; font:600 9pt var(--f-body); text-transform:uppercase; letter-spacing:.06em; }
 @media print{ .slot.empty{ border-color:transparent; color:transparent; } }
 .slot img{ width:100%; height:100%; object-fit:contain; }
 
-/* Simplified flow: DECREASED x  ➜  INCREASED y */
+/* Zjednodušený tok: ZNÍŽENÉ x  ➜  ZVÝŠENÉ y */
 .simplified{ text-align:center; margin-top:.1in; }
 .simplified .sub{ font:400 8.5pt var(--f-body); text-transform:uppercase; margin:.02in 0 .06in; }
 .flow{ display:grid; grid-template-columns:1fr .7in 1fr; align-items:center; gap:.1in; font-size:10.5pt; line-height:1.15; }
 .flow svg{ width:.7in; height:.3in; }
 
-/* Section header that "breaks" the top border of a box */
+/* Nadpis sekcie, ktorý „prerušuje“ hornú hranu rámčeka */
 .sec{ position:relative; }
 .sec > .h-outline{ background:var(--paper); display:inline-block; padding:0 .06in; position:relative; z-index:1; margin-bottom:-.12in; }
 .sec.right{ text-align:right; }
 .sec.right > .dashbox{ text-align:left; }
 
-/* Arc mnemonic (acrostic: CAPS letters spell the hook) */
+/* Pomôcka na oblúku (akrostich: VEĽKÉ písmená tvoria pomôcku) */
 .arc{ width:100%; height:.6in; overflow:visible; }
 .arc text{ font:500 15pt var(--f-play); fill:var(--ink); }
 .arc tspan.k{ font-weight:700; font-size:18pt; }
 
-/* Big outline letters ("THINK 4 L") */
-.big-outline{ font:400 58pt/1 var(--f-display); color:var(--paper); -webkit-text-stroke:2.2pt var(--ink); paint-order:stroke fill; letter-spacing:.06em;  white-space:nowrap; }
+/* Veľké obrysové písmená („MYSLI NA 4 P“) */
+.big-outline{ font:800 50pt/1 var(--f-display); color:var(--paper); -webkit-text-stroke:2.2pt var(--ink); paint-order:stroke fill; letter-spacing:.06em; white-space:nowrap; }
 
-/* Practice fill-in lines */
+/* Riadky na doplnenie */
 .practice-lines{ list-style:none; margin:0; padding:0; }
 .practice-lines li{ display:flex; align-items:flex-end; gap:.12in; height:.38in; }
-.practice-lines .k{ font:400 22pt/1 var(--f-display); color:var(--paper); -webkit-text-stroke:1.2pt var(--ink); paint-order:stroke fill; width:.3in; }
+.practice-lines .k{ font:800 22pt/1 var(--f-display); color:var(--paper); -webkit-text-stroke:1.2pt var(--ink); paint-order:stroke fill; width:.3in; }
 .practice-lines .ln{ flex:1; border-bottom:1.3pt solid var(--ink); margin-bottom:.06in; }
 
-/* Brand badge (dotted ticket around an outline name) */
+/* Odznak s iným názvom (bodkovaný lístok okolo obrysového názvu) */
 .badge{ display:inline-block; border:var(--dot) dotted var(--ink); padding:.02in .12in; }
 .badge .name-outline{ font-size:24pt; }
 
 /* =========================================================
-   LAYOUT A — "CLASS PAGE" (class pill, name list, uses, analogy, mechanism)
+   ROZLOŽENIE A — „STRANA SKUPINY“ (pilulka, zoznam, použitie, analógia, mechanizmus)
    ========================================================= */
 .A{ display:grid; height:100%;
   grid-template-columns:42% 1fr; column-gap:.32in;
@@ -153,11 +154,11 @@ b,strong{ font-weight:800; }
 .A .tr{ display:flex; flex-direction:column; gap:.14in; padding-top:.05in; }
 .A .mid{ grid-column:1 / -1; display:grid; grid-template-columns:56% 1fr; column-gap:.25in; }
 .A .mr{ display:flex; flex-direction:column; justify-content:center; }
-.A .mr .anchor{ width:72%; margin:0 auto; }
+.A .mr .anchor{ width:80%; margin:0 auto; }
 .A .bot{ grid-column:1 / -1; }
 
 /* =========================================================
-   LAYOUT B — "SINGLE-DRUG PAGE" (name+brand, arc mnemonic, warnings, practice)
+   ROZLOŽENIE B — „STRANA JEDNEJ TÉMY“ (názov, pomôcka na oblúku, upozornenia, precvičovanie)
    ========================================================= */
 .B{ display:grid; height:100%; grid-template-columns:52% 1fr; column-gap:.3in; }
 .B .col{ display:flex; flex-direction:column; }
@@ -171,161 +172,160 @@ b,strong{ font-weight:800; }
 <body>
 
 <!-- =====================================================================
-     PAGE 1 — LAYOUT A : CLASS PAGE
-     Word budgets are in the HTML comments.
+     STRANA 1 — ROZLOŽENIE A : STRANA SKUPINY
+     Odporúčaný počet slov je v HTML komentároch pri každom bloku.
      ===================================================================== -->
 <section class="page A-page">
   <div class="A">
 
-    <!-- TOP LEFT: class pill + name list -->
+    <!-- HORE VĽAVO: pilulka skupiny + zoznam názvov -->
     <div class="tl">
-      <span class="pill">[CLASS ABBREV]</span>                <!-- 1–3 words -->
-      <p class="label" style="margin-top:.06in">[LIST LABEL e.g. MEMBERS]</p>
-      <div class="dotbox">                                  <!-- 2–6 items, 1 per line -->
-        <div class="name-outline">[Item one]</div>
-        <div class="name-outline">[Item two]</div>
-        <div class="name-outline">[Item three]</div>
-        <div class="name-outline">[Item four]</div>
+      <span class="pill">[SKRATKA SKUPINY]</span>          <!-- 1–3 slová -->
+      <p class="label" style="margin-top:.06in">[NÁZOV ZOZNAMU, napr. ČLENOVIA]</p>
+      <div class="dotbox">                                  <!-- 2–6 položiek, 1 na riadok -->
+        <div class="name-outline">[Položka jeden]</div>
+        <div class="name-outline">[Položka dva]</div>
+        <div class="name-outline">[Položka tri]</div>
+        <div class="name-outline">[Položka štyri]</div>
       </div>
     </div>
 
-    <!-- TOP RIGHT: Rx line, USES box, note -->
+    <!-- HORE VPRAVO: značka, rámček POUŽITIE, poznámka -->
     <div class="tr">
       <div class="rx">
-        <div class="mark">[TAG MARK] ONLY</div>             <!-- 1–2 words -->
-        <div class="cls"><b>Class:</b> [Category – full class name]</div>  <!-- ≤10 words -->
+        <div class="mark">[ZNAČKA] IBA</div>                <!-- 1–2 slová -->
+        <div class="cls"><b>Skupina:</b> [Kategória – celý názov skupiny]</div>  <!-- ≤ 10 slov -->
       </div>
       <div class="dotbox uses">
-        <span class="h-outline">[USES]:</span>
-        <p>[Primary use one, primary use two]</p>          <!-- ≤12 words -->
+        <span class="h-outline">[POUŽITIE]:</span>
+        <p>[Hlavné použitie jeden, hlavné použitie dva]</p> <!-- ≤ 12 slov -->
       </div>
       <div class="note">
-        <u>Note:</u> [Exception or nuance worth flagging. 30–50 words. One or two sentences that clarify an edge case for the list above.]
+        <u>Poznámka:</u> [Výnimka alebo nuansa, ktorú treba zvýrazniť. 30–50 slov. Jedna či dve vety, ktoré objasnia hraničný prípad zoznamu vyššie.]
         <svg viewBox="0 0 30 55" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round">
           <path d="M6 52 C24 42 26 22 16 6"/><path d="M10 10 L16 4 L21 11"/></svg>
       </div>
     </div>
 
-    <!-- MIDDLE LEFT: hero illustration -->
+    <!-- STRED: hlavná ilustrácia + mnemotechnická kotva -->
     <div class="mid">
-    <div class="ml slot empty">[IMAGE SLOT — hero metaphor<br>~4.1 × 4.0 in, line art, no frame]</div>
+      <div class="ml slot empty">[MIESTO NA OBRÁZOK — hlavná metafora<br>~10,4 × 10,2 cm, kresba líniami, bez rámu]</div>
 
-    <!-- MIDDLE RIGHT: mnemonic anchor + analogy bullets -->
-    <div class="mr">
-      <div class="dotbox anchor">
-        <span class="a1">[TOPIC]</span>
-        <span class="a2 name-outline">Think</span>
-        <span class="a3">[OBJECT]</span>
+      <div class="mr">
+        <div class="dotbox anchor">
+          <span class="a1">[TÉMA]</span>
+          <span class="a2 name-outline">Pomysli na</span>
+          <span class="a3">[PREDMET]</span>
+        </div>
+        <ul class="bullets">                                <!-- 3 odrážky × 20–40 slov -->
+          <li>[Paralela v počte: existuje <b>[N] [položiek]</b> rovnako ako <b>[N] [častí predmetu]</b>.]</li>
+          <li>[Čo téma <b>robí</b> — zrkadlí to, čo <b>robí</b> predmet.]</li>
+          <li>[Prečo metafora sedí: <b>spoločná kľúčová fráza</b> zopakovaná v oboch polovičkách.]</li>
+        </ul>
       </div>
-      <ul class="bullets">                                <!-- 3 bullets × 20–40 words -->
-        <li>[Count/feature parallel: there are <b>[N] [items]</b> just like <b>[N] [object parts]</b>.]</li>
-        <li>[What the topic <b>does</b> — mirrored by what the object <b>does</b>.]</li>
-        <li>[Why the metaphor holds: <b>shared key phrase</b> repeated in both halves.]</li>
-      </ul>
-    </div>
     </div>
 
-    <!-- BOTTOM: mechanism + simplified flow -->
+    <!-- DOLE: mechanizmus + zjednodušený tok -->
     <div class="bot sec right">
-      <h2 class="h-outline">[MECHANISM HEADER]:</h2>
+      <h2 class="h-outline">[MECHANIZMUS ÚČINKU]:</h2>
       <div class="dashbox">
         <p class="body-just" style="margin:.06in 0 0; text-align:center">
-          [Mechanism paragraph, 45–75 words. <b>Bold the 2–3 key verbs/terms.</b> Plain, causal sentences: what is acted on, what changes, what results.]
+          [Odsek o mechanizme, 45–75 slov. <b>Zvýraznite 2–3 kľúčové slovesá alebo pojmy.</b> Jednoduché príčinné vety: na čo sa pôsobí, čo sa mení a aký je výsledok.]
         </p>
         <div class="simplified">
-          <div class="h-outline sm">[SIMPLIFIED]</div>
-          <div class="sub">[optional sub-tag, 1–2 words]</div>
+          <div class="h-outline sm">[ZJEDNODUŠENE]</div>
+          <div class="sub">[voliteľný podnadpis, 1–2 slová]</div>
           <div class="flow">
-            <div><b>DECREASED</b> [cause]<br>([plain-word gloss])</div>   <!-- ≤6 words -->
+            <div><b>ZNÍŽENÉ</b> [príčina]<br>([jednoduché vysvetlenie])</div>   <!-- ≤ 6 slov -->
             <svg viewBox="0 0 70 30"><path d="M2 11h46V3l20 12-20 12v-8H2z" fill="#111"/></svg>
-            <div><b>INCREASED</b> [effect]<br>[plain-word result]</div>   <!-- ≤6 words -->
+            <div><b>ZVÝŠENÉ</b> [účinok]<br>[jednoduchý výsledok]</div>        <!-- ≤ 6 slov -->
           </div>
         </div>
       </div>
     </div>
 
   </div>
-  <div class="folio">[PG]</div>
+  <div class="folio">[STR]</div>
 </section>
 
 
 <!-- =====================================================================
-     PAGE 2 — LAYOUT B : SINGLE-TOPIC PAGE
+     STRANA 2 — ROZLOŽENIE B : STRANA JEDNEJ TÉMY
      ===================================================================== -->
 <section class="page even B-page">
   <div class="B">
 
-    <!-- LEFT COLUMN -->
+    <!-- ĽAVÝ STĹPEC -->
     <div class="col">
       <div class="namehead">
-        <p class="label sm" style="text-align:left;padding-left:.6in">[PRIMARY LABEL]</p>
-        <h1 class="name-heavy">[Main Topic Name]</h1>          <!-- 1–3 words -->
+        <p class="label sm" style="text-align:left;padding-left:.6in">[HLAVNÝ ŠTÍTOK]</p>
+        <h1 class="name-heavy">[Názov hlavnej témy]</h1>     <!-- 1–3 slová -->
         <div class="brandrow">
           <svg width="46" height="28" viewBox="0 0 46 28" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round"><path d="M4 4 Q8 22 36 18"/><path d="M30 12 L37 18 L30 24"/></svg>
           <div>
-            <p class="label">[ALT NAME LABEL]</p>
-            <span class="badge"><span class="name-outline">[Alt name]</span></span>
+            <p class="label">[ŠTÍTOK INÉHO NÁZVU]</p>
+            <span class="badge"><span class="name-outline">[Iný názov]</span></span>
           </div>
         </div>
       </div>
 
-      <div class="slot empty" style="flex:1;min-height:2.3in;margin-top:.15in">[IMAGE SLOT — 1–2 small spot characters<br>~3.6 × 2.3 in]</div>
+      <div class="slot empty" style="flex:1;min-height:2.3in;margin-top:.15in">[MIESTO NA OBRÁZOK — 1–2 malé postavičky<br>~9 × 6 cm]</div>
 
-      <svg class="arc" viewBox="0 0 400 60">                 <!-- acrostic hook, ≤8 words -->
+      <svg class="arc" viewBox="0 0 400 60">                 <!-- akrostich, ≤ 8 slov -->
         <path id="arcL" d="M6 22 Q200 60 394 22" fill="none"/>
-        <text><textPath href="#arcL">Think <tspan class="k">AB</tspan>cd <tspan class="k">E</tspan>fgh <tspan class="k">IJ</tspan>kl</textPath></text>
+        <text><textPath href="#arcL">Pomysli na <tspan class="k">AB</tspan>cd <tspan class="k">E</tspan>fgh <tspan class="k">IJ</tspan>kl</textPath></text>
       </svg>
       <hr class="rule">
 
       <div class="sec">
-        <h2 class="h-outline">[WARNINGS]:</h2>
+        <h2 class="h-outline">[UPOZORNENIA]:</h2>
         <div class="body-just" style="border-left:var(--dot) dotted #111;border-bottom:var(--dot) dotted #111;padding:.16in .14in .1in;font-size:10pt">
-          <b>[Key risk]:</b> [Warning paragraph, 45–70 words. State the risk, who it affects, what to monitor, and what action is taken if it occurs.]
+          <b>[Hlavné riziko]:</b> [Odsek s upozornením, 45–70 slov. Uveďte riziko, koho sa týka, čo treba sledovať a čo urobiť, ak nastane.]
         </div>
       </div>
     </div>
 
-    <!-- RIGHT COLUMN -->
+    <!-- PRAVÝ STĹPEC -->
     <div class="col">
       <svg class="arc" viewBox="0 0 400 60">
         <path id="arcR" d="M4 58 Q200 -6 396 30" fill="none"/>
-        <text><textPath href="#arcR">Think the <tspan class="k">MN</tspan>op <tspan class="k">QR</tspan>st the <tspan class="k">UV</tspan>wx</textPath></text>
+        <text><textPath href="#arcR">Pomysli na <tspan class="k">MN</tspan>op <tspan class="k">QR</tspan>st a <tspan class="k">UV</tspan>wx</textPath></text>
       </svg>
-      <div class="slot empty" style="height:2.9in">[IMAGE SLOT — hero character acting out the hook<br>~3.4 × 2.9 in]</div>
+      <div class="slot empty" style="height:2.9in">[MIESTO NA OBRÁZOK — hlavná postava predvádza pomôcku<br>~8,6 × 7,4 cm]</div>
       <hr class="rule">
 
-      <div><span class="tab">[Bonus memory tip, 10–18 words, in quotes if it is a rhyme]</span></div>
+      <div><span class="tab">[Bonusový tip na zapamätanie, 10–18 slov, v úvodzovkách, ak ide o rýmovačku]</span></div>
 
       <div class="solidbox" style="margin-top:.2in">
-        <h3 class="h-outline sm" style="margin-bottom:.06in">[KEY POINTS]:</h3>
-        <ul style="margin:0;padding-left:.2in;font-size:10.5pt;line-height:1.25">  <!-- 4 bullets, ≤7 words; first letter bold = acrostic -->
-          <li><b>[L]</b>[ead word] ([plain gloss])</li>
-          <li><b>[L]</b>[ead word]</li>
-          <li><b>[L]</b>[ead word]</li>
-          <li><b>[L]</b>[ead word]</li>
+        <h3 class="h-outline sm" style="margin-bottom:.06in">[KĽÚČOVÉ BODY]:</h3>
+        <ul style="margin:0;padding-left:.2in;font-size:10.5pt;line-height:1.25">  <!-- 4 odrážky, ≤ 7 slov; tučné prvé písmeno = akrostich -->
+          <li><b>[P]</b>[rvé slovo] ([jednoduché vysvetlenie])</li>
+          <li><b>[P]</b>[rvé slovo]</li>
+          <li><b>[P]</b>[rvé slovo]</li>
+          <li><b>[P]</b>[rvé slovo]</li>
         </ul>
       </div>
 
       <div class="think-row">
         <div>
-          <div class="t">THINK</div>
-          <div class="big-outline">[4] [L]</div>
+          <div class="t">MYSLI NA</div>
+          <div class="big-outline">[4] [P]</div>
         </div>
-        <span class="pill sm">PRACTICE</span>
+        <span class="pill sm">PRECVIČ SI</span>
       </div>
 
       <div class="dashbox" style="margin-top:.1in">
         <ul class="practice-lines">
-          <li><span class="k">[L]</span><span class="ln"></span></li>
-          <li><span class="k">[L]</span><span class="ln"></span></li>
-          <li><span class="k">[L]</span><span class="ln"></span></li>
-          <li><span class="k">[L]</span><span class="ln"></span></li>
+          <li><span class="k">[P]</span><span class="ln"></span></li>
+          <li><span class="k">[P]</span><span class="ln"></span></li>
+          <li><span class="k">[P]</span><span class="ln"></span></li>
+          <li><span class="k">[P]</span><span class="ln"></span></li>
         </ul>
       </div>
     </div>
 
   </div>
-  <div class="folio">[PG]</div>
+  <div class="folio">[STR]</div>
 </section>
 
 </body>
